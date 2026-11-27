@@ -1508,6 +1508,10 @@ main { overflow-x: clip; }
 .side-card { padding: 18px 20px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
 .side-title { margin: 0 0 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; font-variation-settings: 'SOFT' 100; }
 .side-toc ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+/* Long lists scroll inside the card so the whole sidebar fits on screen. */
+@media (min-width: 1080px) {
+  .side-toc ol { max-height: max(180px, calc(100vh - 400px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; }
+}
 .side-toc a { display: block; padding: 7px 10px; border-left: 3px solid transparent; border-radius: 4px 10px 10px 4px; color: var(--text-muted); font-weight: 700; font-size: 0.93rem; line-height: 1.35; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
 .side-toc a:hover, .side-toc a.is-active { background: var(--primary-soft); border-left-color: var(--primary); color: var(--primary); }
 .side-cta { background: linear-gradient(150deg, var(--yarn-rose), var(--yarn-peach)); border-color: transparent; }
@@ -1724,9 +1728,10 @@ ol.howto li { padding: 16px 18px 16px 62px; }
 .fp-path-no { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; }
 
 /* ---------- Stitch lessons: written steps ---------- */
-.howto-terms { margin: 8px 0 18px; padding: 16px 20px; border-radius: var(--radius); background: var(--yarn-sky); }
-.howto-terms-title { margin: 0 0 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
-.howto-terms dl { display: grid; gap: 10px 24px; margin: 0; }
+.howto-terms { margin: 4px 0 16px; padding: 10px 16px; border-radius: var(--radius); background: var(--yarn-sky); }
+.howto-terms-title { cursor: pointer; font-weight: 700; font-size: 0.95rem; color: var(--text); list-style-position: inside; }
+.howto-terms[open] .howto-terms-title { margin-bottom: 10px; }
+.howto-terms dl { display: grid; gap: 10px 24px; margin: 0 0 6px; }
 @media (min-width: 640px) { .howto-terms dl { grid-template-columns: 1fr 1fr; } }
 .howto-terms dt { font-weight: 800; }
 .howto-terms dd { margin: 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; }

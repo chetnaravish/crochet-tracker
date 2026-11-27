@@ -168,7 +168,17 @@ if (tocLinks.length && 'IntersectionObserver' in window) {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
       tocLinks.forEach((a) => a.classList.remove('is-active'));
-      byId.get(e.target.id)?.classList.add('is-active');
+      const link = byId.get(e.target.id);
+      if (!link) continue;
+      link.classList.add('is-active');
+      // Keep the active link visible inside the scrolling list (without moving the page).
+      const list = link.closest('ol');
+      if (list && list.scrollHeight > list.clientHeight) {
+        const top = link.offsetTop - list.offsetTop;
+        if (top < list.scrollTop || top + link.offsetHeight > list.scrollTop + list.clientHeight) {
+          list.scrollTo({ top: top - list.clientHeight / 2 + link.offsetHeight / 2, behavior: 'smooth' });
+        }
+      }
     }
   }, { rootMargin: '-90px 0px -65% 0px' });
   for (const id of byId.keys()) {

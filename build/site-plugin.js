@@ -258,15 +258,16 @@ function figureFor(spec) {
 }
 
 // The few words every step list uses, explained once above the steps.
-const HOWTO_TERMS = `<aside class="howto-terms" aria-label="Words used in these steps">
-            <p class="howto-terms-title">Words used in these steps</p>
+// Folded by default so the steps stay at the top of the page.
+const HOWTO_TERMS = `<details class="howto-terms">
+            <summary class="howto-terms-title">New to these words? Tap to see what they mean</summary>
             <dl>
               <div><dt>Working yarn</dt><dd>The yarn coming from the ball.</dd></div>
               <div><dt>Yarn over (yo)</dt><dd>Wrap the working yarn over your hook from back to front.</dd></div>
               <div><dt>Pull up a loop</dt><dd>With the yarn caught in the hook, pull the hook back out through the stitch.</dd></div>
               <div><dt>Loops on your hook</dt><dd>The loops sitting around the hook. Each step tells you how many there should be.</dd></div>
             </dl>
-          </aside>`;
+          </details>`;
 
 function expandDrawings(html) {
   html = html.replace(/<!--@symbol\s+([\w-]+)\s*-->/g, (_, name) => symbol(name));
