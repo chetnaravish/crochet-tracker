@@ -357,10 +357,12 @@ const card = (href, title, kind, photo) =>
   `<a class="pcard" href="${href}"><div class="pcard-img ${photo ? 'pcard-photo' : CARD_BG[kind] || 'bg-rose'}">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : `<svg viewBox="0 0 240 180" aria-hidden="true">${cardArt(kind)}</svg><span class="pcard-tag">Illustration</span>`}</div><div class="pcard-body"><h3>${esc(title)}</h3><span class="pcard-go" aria-hidden="true">→</span></div></a>`;
 
 // One card per published pattern, ordered by "order" in the JSON, then by title.
-export function patternCards(patterns) {
-  return patterns
+// With a list of slugs: only those patterns, in the order of the list.
+export function patternCards(patterns, slugs = null) {
+  const pick = slugs ? slugs.map((s) => patterns.find((p) => p.slug === s)).filter(Boolean) : patterns;
+  return pick
     .filter((p) => !p.draft)
-    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title))
+    .sort((a, b) => (slugs ? 0 : (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title)))
     .map((p) => card(`/free-patterns/${p.slug}/`, p.title, p.image?.art || 'ball', p.image?.type === 'photo' && p.image.src))
     .join('');
 }

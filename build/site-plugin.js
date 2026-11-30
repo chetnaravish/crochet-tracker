@@ -156,9 +156,12 @@ function siteSchema() {
 function collectionSchema(html, meta) {
   const seen = new Map();
   // Links to a direct child page of this hub, e.g. /stitches/chain/ on /stitches/.
+  // A collection page outside its section (like /crochet-keychain-patterns/) sets
+  // "listPrefix": "/free-patterns/" to list the pattern pages it links to.
+  const prefix = meta.listPrefix || meta.path;
   const re = /<a[^>]+href="(\/[\w-]+\/[\w-]+\/)"[^>]*>([\s\S]*?)<\/a>/g;
   for (const [, href, inner] of html.matchAll(re)) {
-    if (!href.startsWith(meta.path)) continue;
+    if (!href.startsWith(prefix)) continue;
     const name = toText((inner.match(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/) || [, inner])[1]);
     if (name && !seen.has(href)) seen.set(href, name);
   }
@@ -432,7 +435,8 @@ export default function sitePlugin() {
         );
 
         // Free-pattern cards go in first, so the hub's ItemList schema can list them.
-        if (html.includes('<!--@pattern-cards-->')) html = html.replace('<!--@pattern-cards-->', () => patternCards(loadPatterns()));
+        // <!--@pattern-cards slug-a,slug-b--> shows only those patterns, in that order.
+        html = html.replace(/<!--@pattern-cards(?:\s+([\w,-]+))?\s*-->/g, (_, list) => patternCards(loadPatterns(), list ? list.split(',') : null));
 
         // 2. Meta block
         const metaMatch = html.match(/<!--@meta\s+([\s\S]*?)-->/);
