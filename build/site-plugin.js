@@ -70,14 +70,32 @@ function faqSchema(html) {
 
 const h1Text = (html) => toText((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, ''])[1]);
 
+// Step pictures: a lesson step written as <li data-photo="double-crochet/01-yarn-over">
+// shows public/images/steps/double-crochet/01-yarn-over.(webp|jpg|jpeg|png) once
+// that file exists. No file yet = the step shows text only.
+const STEP_PHOTO_DIR = path.resolve('public/images/steps');
+function stepPhoto(name) {
+  for (const ext of ['webp', 'jpg', 'jpeg', 'png']) {
+    if (fs.existsSync(path.join(STEP_PHOTO_DIR, `${name}.${ext}`))) return `/images/steps/${name}.${ext}`;
+  }
+  return null;
+}
+
 function howToSchema(html, meta) {
   const ol = html.match(/<ol[^>]*data-howto[^>]*>([\s\S]*?)<\/ol>/);
   if (!ol) return null;
-  const steps = [...ol[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m, i) => ({
-    '@type': 'HowToStep',
-    position: i + 1,
-    text: toText(m[1]),
-  }));
+  const steps = [...ol[1].matchAll(/<li([^>]*)>([\s\S]*?)<\/li>/g)].map((m, i) => {
+    const name = (m[1].match(/data-photo="([^"]+)"/) || [])[1];
+    const photo = name && stepPhoto(name);
+    const title = (m[2].match(/<strong>([\s\S]*?)<\/strong>/) || [])[1];
+    return {
+      '@type': 'HowToStep',
+      position: i + 1,
+      ...(title ? { name: toText(title).replace(/\.$/, '') } : {}),
+      text: toText(m[2]),
+      ...(photo ? { image: abs(photo) } : {}),
+    };
+  });
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
@@ -273,6 +291,12 @@ function expandDrawings(html) {
   html = html.replace(/<!--@symbol\s+([\w-]+)\s*-->/g, (_, name) => symbol(name));
   html = html.replace(/<!--@chart\s+([\w-]+)\s*-->/g, (_, name) => `<figure class="mini-chart">${miniChart(name)}</figure>`);
   return html.replace(/<ol([^>]*data-howto[^>]*)>([\s\S]*?)<\/ol>/, (whole, attrs, inner) => {
+    inner = inner.replace(/<li data-photo="([^"]+)">([\s\S]*?)<\/li>/g, (li, name, text) => {
+      const photo = stepPhoto(name);
+      if (!photo) return `<li>${text}</li>`;
+      const alt = escAttr(toText((text.match(/<strong>([\s\S]*?)<\/strong>/) || [, text])[1]));
+      return `<li class="has-photo"><div class="step-text">${text}</div><figure class="step-photo"><img src="${photo}" alt="${alt}" loading="lazy" decoding="async"></figure></li>`;
+    });
     const items = inner.replace(/<li(?: data-fig='([^']+)')?>([\s\S]*?)<\/li>/g, (li, json, text) => {
       if (!json) return li;
       const spec = JSON.parse(json);
