@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { SITE_URL, SITE_NAME, THEME_COLOR, OG_IMAGE } from '../site.config.js';
+import { SITE_URL, SITE_NAME, THEME_COLOR, OG_IMAGE, GTM_ID } from '../site.config.js';
 import { miniChart, symbol } from './drawings.js';
 import { stepClip } from './clips.js';
 import { generatePatternPages, loadPatterns, patternCards } from './pattern-pages.js';
@@ -210,6 +210,21 @@ if(location.hash)return;
 if(!y){scrollTo(0,0);return}
 var go=function(){scrollTo(0,y)};addEventListener('DOMContentLoaded',go);addEventListener('load',go)})()`.replace(/\n/g, '');
 
+// Google Tag Manager / Analytics (production build only). Visitors in the EEA, UK and
+// Switzerland get analytics cookies off by default (Google Consent Mode), ads storage
+// is off for everyone (the site has no ads). It never loads on localhost or in
+// headless browsers (our PDF and screenshot scripts), so those don't count as visits.
+// Patterns saved in the tracker are never sent: they stay in the browser's IndexedDB.
+const CONSENT_REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+const analyticsHead = (id) => `<script>(function(){var h=location.hostname;if(!h||h==='localhost'||h==='127.0.0.1'||h.endsWith('.localhost')||navigator.webdriver||/Headless/.test(navigator.userAgent))return;
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+var off={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+gtag('consent','default',Object.assign({analytics_storage:'denied',region:${JSON.stringify(CONSENT_REGIONS).replace(/"/g, "'")}},off));
+gtag('consent','default',Object.assign({analytics_storage:'granted'},off));
+gtag('js',new Date());dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${id}';document.head.appendChild(s)})()</script>`.replace(/\n/g, '');
+let analyticsOn = false; // set by the plugin: true only for `vite build`
+
 function renderMeta(meta, html) {
   const url = abs(meta.path);
   const ogImage = abs(meta.ogImage || OG_IMAGE);
@@ -219,6 +234,7 @@ function renderMeta(meta, html) {
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     // Tiny inline flag so CSS can collapse the mobile menu only when JS can open it again.
     "<script>document.documentElement.classList.add('js')</script>",
+    analyticsOn && GTM_ID ? analyticsHead(GTM_ID) : '',
     meta.path.startsWith('/app/') ? '' : `<script>${SCROLL_TOP_SCRIPT}</script>`,
     `<title>${escAttr(meta.title)}</title>`,
     `<meta name="description" content="${escAttr(meta.description)}">`,
@@ -423,6 +439,7 @@ export default function sitePlugin() {
 
     configResolved(config) {
       isBuild = config.command === 'build';
+      analyticsOn = isBuild;
       outDir = config.build.outDir;
     },
 
