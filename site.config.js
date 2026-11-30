@@ -7,6 +7,6 @@ export const SITE_TAGLINE = 'Free Crochet Pattern Tracker & Row Counter';
 export const THEME_COLOR = '#b4436c';
 export const OG_IMAGE = '/og-image.png';
 
-// Google Tag Manager container (Google Analytics is set up inside it).
+// Google Analytics 4 measurement ID (Analytics → Admin → Data streams → "learn crochet").
 // Leave empty ('') to turn analytics off. It only runs on the live site, not on localhost.
-export const GTM_ID = 'GTM-T9JNZMFL';
+export const GA_ID = 'G-NM8LVC4W40';
