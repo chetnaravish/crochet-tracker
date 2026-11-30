@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!--@meta {"title":"Free Crochet Tracker App – Never Lose Your Row Again","description":"Paste any crochet pattern and tick off each round with one tap. Free row counter for Android, iPhone and PC. Works offline, no sign-up, no ads.","path":"/","schema":"webapp","priority":"1.0"}-->
+    <!--@meta {"title":"Learn to Crochet: Free Stitch Lessons & Patterns","description":"Easy step-by-step crochet stitch lessons and free beginner patterns with every round written out. Free PDF, US & UK terms and a free row tracker.","path":"/","schema":"webapp","priority":"1.0"}-->
     <link rel="stylesheet" href="/styles/site.css">
     <script type="module" src="/js/site.js"></script>
     <script type="module" src="/js/hero-demo.js"></script>
@@ -15,46 +15,75 @@
       <section class="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow hero-in">100% free · works offline · no sign-up</span>
-            <h1 class="hero-in">Free Crochet Tracker App <em class="hero-accent">&amp; Row Counter<svg class="squiggle" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 40 2, 70 18, 105 9 S 170 2, 205 10 S 265 17, 297 6" /></svg></em></h1>
-            <p class="hero-lead hero-in">The free crochet app for Android, iPhone and computer. Write your pattern once, round by round. Then follow it while you crochet: tap <strong>Done</strong> after each round and never lose your place again.</p>
+            <span class="eyebrow hero-in">100% free · no ads · no sign-up</span>
+            <h1 class="hero-in">Learn to Crochet, <em class="hero-accent">Stitch by Stitch<svg class="squiggle" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C 40 2, 70 18, 105 9 S 170 2, 205 10 S 265 17, 297 6" /></svg></em></h1>
+            <p class="hero-lead hero-in">Easy stitch lessons with a loop check after every step, and free beginner patterns with every round written out. Then follow your pattern in our free tracker and <strong>never lose your place</strong>.</p>
             <div class="hero-actions hero-in">
-              <a class="btn btn-primary btn-lg btn-shine" href="/app/">Start Tracking — Free</a>
-              <a class="btn btn-outline btn-lg" href="/free-patterns/">Try a free pattern</a>
+              <a class="btn btn-primary btn-lg btn-shine" href="/stitches/">Start with the stitches</a>
+              <a class="btn btn-outline btn-lg" href="/free-patterns/">Free patterns</a>
             </div>
             <ul class="hero-points hero-in">
-              <li>Big, one-hand buttons</li>
-              <li>Screen stays awake</li>
-              <li>Data stays on your phone</li>
+              <li>14 beginner stitch lessons</li>
+              <li>{{PATTERN_COUNT}} free patterns with PDF</li>
+              <li>US &amp; UK terms explained</li>
             </ul>
           </div>
 
           <div class="stage">
             <svg class="stage-blob" viewBox="0 0 400 400" aria-hidden="true"><path d="M318 72c46 40 62 110 44 170s-70 110-136 122S88 352 56 296 18 160 56 104 140 22 204 22s68 10 114 50Z" /></svg>
 
-            <div class="phone" role="img" aria-label="Animated demo: a pattern is pasted and split into rounds, then each round is ticked off with the Done button while the stitch counter goes up">
+            <div class="phone" role="img" aria-label="Animated tour of the site: the stitch lessons, a lesson with loop checks, the free patterns, a pattern with a stitch word explained, and the free tracker">
               <div class="phone-notch" aria-hidden="true"></div>
-              <div class="phone-screen" aria-hidden="true" data-demo>
-                <div class="d-app">
-                  <div class="d-top"><span>‹ Amigurumi Ball</span><span class="d-pill">◎ Focus</span></div>
-                  <div class="d-meta"><span>2 / 6 rounds</span><span>33%</span></div>
-                  <div class="d-progress"><span style="width:33%"></span></div>
-                  <div class="d-view"><div class="d-list">
-                    <div class="d-round is-done"><div class="d-head"><b>Round 1</b><i>(6)</i></div><div class="d-ins">6 sc in MR</div></div>
-                    <div class="d-round is-done"><div class="d-head"><b>Round 2</b><i>(12)</i></div><div class="d-ins">inc x6</div></div>
-                    <div class="d-round is-current"><div class="d-head"><b>Round 3</b><i>(18)</i></div><div class="d-ins">(sc, inc) x6</div><div class="d-extra"><div><div class="d-counter"><span>−</span><strong>7</strong><span class="d-plus">+</span></div></div></div></div>
-                    <div class="d-round"><div class="d-head"><b>Round 4</b><i>(24)</i></div><div class="d-ins">(2 sc, inc) x6</div></div>
-                  </div></div>
-                  <div class="d-done">✓ Done · Round 3</div>
+              <div class="phone-screen" aria-hidden="true" data-demo data-patterns="{{PATTERN_COUNT}}">
+                <div class="d-app d-site">
+                  <div class="d-bar"><span>🧶 Crochet Tracker</span><span class="d-menu">☰</span></div>
+                  <div class="d-crumb">Home</div>
+                  <div class="d-h">Learn to crochet, <em>stitch by stitch</em></div>
+                  <div class="d-sub">Free lessons and patterns</div>
+                  <div class="d-tiles">
+                    <div class="d-tile"><i class="bg-rose">📘</i><span><b>Stitch lessons</b><small>14 lessons, step by step</small></span></div>
+                    <div class="d-tile"><i class="bg-butter">🌸</i><span><b>Free patterns</b><small>{{PATTERN_COUNT}} patterns + free PDF</small></span></div>
+                    <div class="d-tile"><i class="bg-sky">🔤</i><span><b>Abbreviations</b><small>US &amp; UK terms</small></span></div>
+                    <div class="d-tile"><i class="bg-mint">✅</i><span><b>Free tracker</b><small>Never lose your round</small></span></div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <ol class="demo-steps" aria-hidden="true">
-              <li data-step="1"><span>1</span>Paste pattern</li>
-              <li data-step="2"><span>2</span>Tap Done</li>
-              <li data-step="3"><span>3</span>Never lose count</li>
+              <li data-step="1"><span>1</span>Learn stitches</li>
+              <li data-step="2"><span>2</span>Free patterns</li>
+              <li data-step="3"><span>3</span>Track rounds</li>
             </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="learn-h">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="learn-h">Start here: your first stitches</h2>
+            <p>Every lesson has short steps, a loop check after each one, and the common mistakes.</p>
+          </div>
+          <div class="grid grid-4">
+            <a class="tile" href="/stitches/single-crochet/"><h3>Single crochet (sc)</h3><p>The first stitch to learn, and the main stitch in amigurumi.</p><span class="more">Learn it →</span></a>
+            <a class="tile" href="/stitches/double-crochet/"><h3>Double crochet (dc)</h3><p>The tall, fast stitch behind coasters, flowers and blankets.</p><span class="more">Learn it →</span></a>
+            <a class="tile" href="/stitches/magic-ring/"><h3>Magic ring</h3><p>The tidy way to start anything worked in the round, with no hole.</p><span class="more">Learn it →</span></a>
+            <a class="tile" href="/crochet-abbreviations/"><h3>Abbreviations chart</h3><p>sc, inc, BLO and more, with US and UK terms side by side.</p><span class="more">Open chart →</span></a>
+          </div>
+          <p class="center-cta"><a class="btn btn-outline btn-lg" href="/stitches/">See all 14 stitch lessons</a></p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="pdf-h">
+        <div class="container">
+          <div class="cta-band cta-band-soft">
+            <h2 id="pdf-h">Free beginner crochet patterns (PDF)</h2>
+            <p>{{PATTERN_COUNT}} easy crochet patterns for beginners: keychains, flowers, coasters and little amigurumi. Every round is written out with a stitch count and a round diagram. Read them online, open them in the tracker, or download each one as a free PDF.</p>
+            <div class="cta-actions">
+              <a class="btn btn-primary btn-lg" href="/free-patterns/">See the free patterns</a>
+              <a class="btn btn-outline btn-lg" href="/free-patterns/#pdf" data-pdf-view="book">Read the pattern book (PDF)</a>
+            </div>
           </div>
         </div>
       </section>
@@ -62,16 +91,16 @@
       <section class="section" aria-labelledby="what-h">
         <div class="container">
           <div class="section-head">
-            <h2 id="what-h">What Crochet Tracker does</h2>
-            <p>It's a free crochet row and stitch counter app that actually knows your pattern. Instead of counting taps on a clicker, you see exactly what to do in the round you're on.</p>
+            <h2 id="what-h">Everything you need to start crocheting</h2>
+            <p>Learn the stitches, make a real project, and keep your place while you work. All free, with no sign-up.</p>
           </div>
           <div class="grid grid-3 cards-motion" data-cards-motion>
-            <div class="tile"><div class="tile-icon bg-rose" aria-hidden="true">✍️</div><h3>Write patterns round by round</h3><p>Every round gets its own card with the instructions and the stitch count. Quick chips insert sc, inc, dec, BLO and more with one tap.</p></div>
-            <div class="tile"><div class="tile-icon bg-butter" aria-hidden="true">📋</div><h3>Paste a whole pattern</h3><p>Copy a pattern from anywhere, paste it in, and lines like “R1”, “Rnd 2” or “R3-5” are split into separate rounds for you.</p></div>
-            <div class="tile"><div class="tile-icon bg-mint" aria-hidden="true">✅</div><h3>Tick off rounds as you go</h3><p>Work Mode shows the round you're on in big letters. Tap Done and the next round slides into place. Made a mistake? Undo.</p></div>
-            <div class="tile"><div class="tile-icon bg-sky" aria-hidden="true">🔢</div><h3>Built-in stitch counter</h3><p>Count stitches inside the current round with large + and − buttons. It resets automatically when you finish the round.</p></div>
-            <div class="tile"><div class="tile-icon bg-lavender" aria-hidden="true">🎯</div><h3>Focus Mode</h3><p>Show only the current round, one at a time, so busy patterns don't distract you. Your screen stays awake while you work.</p></div>
-            <div class="tile"><div class="tile-icon bg-peach" aria-hidden="true">📴</div><h3>Private and offline</h3><p>No account and no cloud. Patterns are saved on your device, and the app keeps working without internet. Back up to a file anytime.</p></div>
+            <div class="tile"><div class="tile-icon bg-rose" aria-hidden="true">📘</div><h3>Stitch lessons, step by step</h3><p>14 lessons from the first chain to puff and popcorn stitches. Short steps in plain English, in the order to learn them.</p></div>
+            <div class="tile"><div class="tile-icon bg-mint" aria-hidden="true">✅</div><h3>A loop check after every step</h3><p>Each step tells you how many loops should be on your hook, so you know right away if something went wrong.</p></div>
+            <div class="tile"><div class="tile-icon bg-butter" aria-hidden="true">🌸</div><h3>Free patterns, round by round</h3><p>Keychains, flowers and little amigurumi with every round written out and a stitch count at the end.</p></div>
+            <div class="tile"><div class="tile-icon bg-peach" aria-hidden="true">📄</div><h3>Free PDF to print</h3><p>See a preview first, then download any pattern as a PDF. No email, no sign-up.</p></div>
+            <div class="tile"><div class="tile-icon bg-sky" aria-hidden="true">🔤</div><h3>US &amp; UK terms side by side</h3><p>A UK “double crochet” is a US single crochet. Every lesson and the abbreviations chart show both names.</p></div>
+            <div class="tile"><div class="tile-icon bg-lavender" aria-hidden="true">🧶</div><h3>A free tracker for your projects</h3><p>Open any pattern in the tracker, tap Done after each round, and come back to the same round next time.</p></div>
           </div>
         </div>
       </section>
@@ -79,8 +108,8 @@
       <section class="section section-alt" aria-labelledby="how-h">
         <div class="container">
           <div class="section-head">
-            <h2 id="how-h">How it works</h2>
-            <p>Three steps, and you're crocheting.</p>
+            <h2 id="how-h">Your first project in 3 steps</h2>
+            <p>Pick a pattern, learn what you need on the way, and finish it.</p>
           </div>
           <div class="flow" data-flow>
             <div class="flow-thread" aria-hidden="true"><span></span></div>
@@ -99,7 +128,7 @@
                     <g class="a-chip a-c3"><rect x="148" y="80" width="98" height="24" rx="12" fill="#fff" stroke="#f3c6d6" stroke-width="2" /><circle cx="161" cy="92" r="5" fill="#d9f0e1" /><text x="172" y="95.5" fill="#3a2a30">Round 3</text></g>
                   </g>
                 </svg>
-                <h3>Add your pattern</h3><p>Type it in round by round, or paste the full pattern text and let the tracker split it into rounds.</p>
+                <h3>Pick a free pattern</h3><p>Choose an easy pattern and tap <strong>Open in Tracker</strong>. Every round becomes its own card.</p>
               </li>
               <li>
                 <svg class="step-art" viewBox="0 0 260 120" aria-hidden="true">
@@ -114,7 +143,7 @@
                     <g class="a-next"><rect x="40" y="84" width="180" height="22" rx="9" fill="none" stroke="#ddcabd" stroke-dasharray="4 3" /><text x="52" y="98.5" font-size="9.5" fill="#6e5961">Round 3 · (sc, inc) x6</text></g>
                   </g>
                 </svg>
-                <h3>Open Work Mode</h3><p>Your current round is shown big and bright. Upcoming rounds stay visible so you can read ahead.</p>
+                <h3>Stuck on a stitch? Tap it</h3><p>Tap a word like sc or inc in the pattern to see what it means, with a link to the full lesson.</p>
               </li>
               <li>
                 <svg class="step-art" viewBox="0 0 260 120" aria-hidden="true">
@@ -127,7 +156,7 @@
                   <rect x="40" y="92" width="180" height="9" rx="4.5" fill="#e2d8f2" /><rect class="a-bar" x="40" y="92" width="120" height="9" rx="4.5" fill="#3d7a50" />
                   <text x="130" y="114" text-anchor="middle" font-family="Nunito, sans-serif" font-size="8.5" font-weight="800" fill="#6e5961">3 / 6 rounds</text>
                 </svg>
-                <h3>Tap Done after each round</h3><p>Progress saves instantly. Close the app, come back next week, and you'll be on the exact same round.</p>
+                <h3>Tap Done after each round</h3><p>Progress saves right away. Close it, come back next week, and you'll be on the same round.</p>
               </li>
             </ol>
           </div>
@@ -137,14 +166,14 @@
       <section class="section" aria-labelledby="why-h">
         <div class="container">
           <div class="section-head">
-            <h2 id="why-h">Why crocheters love a pattern tracker</h2>
+            <h2 id="why-h">Why it's easier to finish your first project here</h2>
           </div>
           <div class="story" data-story>
             <div class="story-track">
               <article class="tile story-card" data-scene="forget"><div class="story-text"><h3>No more “which round was I on?”</h3><p>Amigurumi and in-the-round projects are easy to lose count on. A tick for every finished round means you always know where you are, even after a break.</p></div><div class="scene-slot"></div></article>
               <article class="tile story-card" data-scene="onehand"><div class="story-text"><h3>Made for one hand</h3><p>Your other hand holds the hook. Every important button is large and sits at the bottom of the screen, right under your thumb.</p></div><div class="scene-slot"></div></article>
               <article class="tile story-card" data-scene="again"><div class="story-text"><h3>Make it again</h3><p>Reset progress with one tap to crochet the same pattern again, or duplicate it to try a new colour without losing your notes.</p></div><div class="scene-slot"></div></article>
-              <article class="tile story-card" data-scene="learn"><div class="story-text"><h3>Learn as you go</h3><p>New to crochet? Our <a href="/crochet-abbreviations/">abbreviation glossary</a> and <a href="/stitches/">stitch guides</a> explain every term in plain English.</p></div><div class="scene-slot"></div></article>
+              <article class="tile story-card" data-scene="learn"><div class="story-text"><h3>Learn as you go</h3><p>New to crochet? Every stitch has a <a href="/stitches/">short lesson</a> with a loop check after each step, and the <a href="/crochet-abbreviations/">abbreviations chart</a> explains every term.</p></div><div class="scene-slot"></div></article>
             </div>
             <div class="story-ui">
               <div class="story-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -155,26 +184,29 @@
         </div>
       </section>
 
-      <section class="section section-alt" aria-labelledby="learn-h">
+      <section class="section section-alt" aria-labelledby="best-h">
         <div class="container">
           <div class="section-head">
-            <h2 id="learn-h">Crochet help, free</h2>
-            <p>Short, friendly guides for beginners and anyone who needs a quick reminder.</p>
+            <h2 id="best-h">What you get here, free</h2>
+            <p>Everything a beginner needs to go from the first chain to a finished project.</p>
           </div>
-          <div class="grid grid-4">
-            <a class="tile" href="/crochet-abbreviations/"><h3>Crochet abbreviations</h3><p>Every common abbreviation with US and UK terms side by side.</p><span class="more">Open glossary →</span></a>
-            <a class="tile" href="/stitches/magic-ring/"><h3>Magic ring</h3><p>The tidy way to start amigurumi and anything worked in the round.</p><span class="more">Learn it →</span></a>
-            <a class="tile" href="/guides/how-to-read-a-crochet-pattern/"><h3>How to read a pattern</h3><p>Brackets, asterisks, “x6” and stitch counts explained.</p><span class="more">Read guide →</span></a>
-            <a class="tile" href="/guides/us-vs-uk-crochet-terms/"><h3>US vs UK terms</h3><p>Why a UK “double crochet” is a US single crochet.</p><span class="more">Read guide →</span></a>
-          </div>
+          <ul class="checklist" role="list">
+            <li><strong>Lessons in plain English</strong><span>Short steps, one action each. No long stories before the steps.</span></li>
+            <li><strong>A loop check in every step</strong><span>“✓ 3 loops on the hook” tells you if you're on track before you go on.</span></li>
+            <li><strong>The common mistakes</strong><span>Every lesson lists what usually goes wrong and how to fix it.</span></li>
+            <li><strong>US and UK terms</strong><span>Both names on every lesson, plus a <a href="/guides/us-vs-uk-crochet-terms/">converter for UK patterns</a>.</span></li>
+            <li><strong>A stitch count for every round</strong><span>Every pattern shows the count in brackets, so you can check your work as you go.</span></li>
+            <li><strong>Free PDF, no sign-up</strong><span>Download any <a href="/free-patterns/">free pattern</a> as a PDF. No email, no account.</span></li>
+            <li><strong>A free tracker</strong><span>Open a pattern in the <a href="/app/">tracker</a>, tap Done after each round, and never lose your place.</span></li>
+          </ul>
         </div>
       </section>
 
       <section class="section" aria-labelledby="app-h">
         <div class="container">
           <div class="section-head">
-            <h2 id="app-h">A free crochet app for Android, iPhone and computer</h2>
-            <p>Crochet Tracker installs straight from your browser, so there's no app store, no download size and no account. Add it to your home screen once and it opens like any other app, even offline.</p>
+            <h2 id="app-h">Follow patterns on your phone, free</h2>
+            <p>The tracker is a free crochet app for Android, iPhone and computer. It installs straight from your browser, so there's no app store and no account. Add it to your home screen once and it opens like any other app, even offline.</p>
           </div>
           <div class="grid grid-3 install-grid">
             <div class="tile"><div class="tile-icon bg-mint" aria-hidden="true">🤖</div><h3>Android</h3><p>Open Crochet Tracker in Chrome, tap the <strong>⋮</strong> menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>. It's one of the simplest free crochet apps for Android.</p></div>
@@ -185,66 +217,39 @@
         </div>
       </section>
 
-      <section class="section section-alt" aria-labelledby="best-h">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="best-h">What makes the best crochet tracker app?</h2>
-            <p>Looking for the best crochet tracker app? Here is what we think matters most when you crochet from a pattern, and how Crochet Tracker handles each point.</p>
-          </div>
-          <ul class="checklist" role="list">
-            <li><strong>Free, with no paywall</strong><span>Every feature in Crochet Tracker is free. No premium plan, no ads inside the tracker.</span></li>
-            <li><strong>Knows your pattern, not just a number</strong><span>A plain row counter only counts taps. Here you see the actual instructions for the round you're on.</span></li>
-            <li><strong>A stitch counter inside each round</strong><span>The free stitch counter resets by itself when you finish a round, so you count stitches and rounds in one place.</span></li>
-            <li><strong>Remembers your place</strong><span>Close the app mid-round and come back next week. You'll be on the same round.</span></li>
-            <li><strong>Easy with one hand</strong><span>Big buttons at the bottom of the screen, and the screen stays awake while you work.</span></li>
-            <li><strong>Works offline and stays private</strong><span>No internet needed after the first visit, and your patterns never leave your device.</span></li>
-            <li><strong>Free patterns to start with</strong><span>Open a <a href="/free-patterns/">free beginner crochet pattern</a> in one tap, or download it as a PDF.</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="pdf-h">
-        <div class="container">
-          <div class="cta-band cta-band-soft">
-            <h2 id="pdf-h">Free beginner crochet patterns (PDF)</h2>
-            <p>Easy crochet patterns for beginners with every round written out, stitch counts and a round diagram. Read them online, open them in the tracker, download each one as a free PDF, or read the free crochet pattern book.</p>
-            <div class="cta-actions">
-              <a class="btn btn-primary btn-lg" href="/free-patterns/">See the free patterns</a>
-              <a class="btn btn-outline btn-lg" href="/free-patterns/#pdf" data-pdf-view="book">Read the pattern book (PDF)</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="faq-h">
+      <section class="section section-alt" aria-labelledby="faq-h">
         <div class="container">
           <div class="section-head">
             <h2 id="faq-h">Frequently asked questions</h2>
           </div>
           <div class="faq">
             <details class="faq-item">
-              <summary>Is Crochet Tracker really free?</summary>
-              <p>Yes. Every feature is free, there are no ads inside the tracker, and you don't need to create an account.</p>
+              <summary>How do I start learning crochet?</summary>
+              <p>Get a smooth yarn and a hook, then follow the <a href="/stitches/">stitch lessons</a> in order: chain, slip stitch, single crochet. After that, make a small first project like the <a href="/free-patterns/little-amigurumi-ball/">Little Amigurumi Ball</a> or the <a href="/free-patterns/simple-round-coaster/">Simple Round Coaster</a>.</p>
             </details>
             <details class="faq-item">
-              <summary>What is the best free crochet tracker app?</summary>
-              <p>The best one is the one that keeps your place without getting in the way. Crochet Tracker is completely free, shows the actual round you're on, has a built-in stitch counter, works offline and needs no account. Try it with a <a href="/free-patterns/">free pattern</a> and see if it suits you.</p>
+              <summary>Which crochet stitch should I learn first?</summary>
+              <p>The <a href="/stitches/chain/">chain</a>, because almost every project starts with it. Then <a href="/stitches/single-crochet/">single crochet</a>. For amigurumi, learn the magic ring, increase and decrease next. For flat pieces, learn double crochet.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What hook and yarn should a beginner use?</summary>
+              <p>A smooth, light-coloured medium yarn (DK or worsted, cotton or acrylic) and the hook size on the yarn label, often 4–5 mm. Dark and fluffy yarns make it hard to see your stitches.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the difference between US and UK crochet terms?</summary>
+              <p>The same stitch has a different name. A UK double crochet is a US single crochet, and a UK treble is a US double crochet. Our <a href="/guides/us-vs-uk-crochet-terms/">US vs UK guide</a> has a chart and a converter.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are the patterns really free?</summary>
+              <p>Yes. Every pattern is free to read online and to download as a PDF. You don't need an email address or an account.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is there a free crochet tracker app?</summary>
+              <p>Yes. Crochet Tracker is free, with no ads inside the tracker and no account. It shows the round you're on, has a stitch counter, works offline and remembers your place.</p>
             </details>
             <details class="faq-item">
               <summary>Is there a free crochet app for Android?</summary>
-              <p>Yes. Crochet Tracker works on any Android phone or tablet. Open it in Chrome and choose <strong>Install app</strong> or <strong>Add to Home screen</strong> from the menu. It also works on iPhone, iPad and computers.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Is Crochet Tracker also a stitch counter app?</summary>
-              <p>Yes. Besides ticking off rounds and rows, it has a free stitch counter inside each round, with large + and − buttons. The count resets when you finish the round.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Where can I get free beginner crochet patterns as a PDF?</summary>
-              <p>On our <a href="/free-patterns/">free crochet patterns</a> page. Every pattern has a free PDF download with a round diagram (you see a preview first), and you can read all of them together in the <a href="/free-patterns/#pdf" data-pdf-view="book">free pattern book</a>.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Do I need to download an app?</summary>
-              <p>No. Crochet Tracker runs in your web browser on any phone, tablet or computer. If you like, you can add it to your home screen and it will open like a normal app, even offline.</p>
+              <p>Yes. The tracker works on any Android phone or tablet. Open it in Chrome and choose <strong>Install app</strong> or <strong>Add to Home screen</strong> from the menu. It also works on iPhone, iPad and computers.</p>
             </details>
             <details class="faq-item">
               <summary>Where are my patterns saved?</summary>
@@ -252,19 +257,7 @@
             </details>
             <details class="faq-item">
               <summary>Can I paste a pattern I found online?</summary>
-              <p>Yes. Choose “Paste full pattern” and paste the text. Lines that start with R1, Rnd 1, Round 1 or Row 1 become separate rounds, and ranges like R3-5 are expanded into rounds 3, 4 and 5. You'll see a preview before anything is saved.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Is it a row counter or a round counter?</summary>
-              <p>Both. It works for patterns worked in the round, like amigurumi and coasters, and for patterns worked in rows, like scarves and blankets. Each step is simply a “round” card you tick off.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Will my screen turn off while I crochet?</summary>
-              <p>Not in Work Mode. The tracker asks your browser to keep the screen awake while you follow a pattern. Most modern browsers support this. On older ones, your normal screen timeout applies.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Can I use UK crochet terms?</summary>
-              <p>Yes. You type your pattern in your own words, so US or UK terms both work. If you're unsure which one a pattern uses, read our <a href="/guides/us-vs-uk-crochet-terms/">US vs UK crochet terms guide</a>.</p>
+              <p>Yes. Choose “Paste full pattern” and paste the text. Lines that start with R1, Rnd 1, Round 1 or Row 1 become separate rounds, and ranges like R3-5 are expanded into rounds 3, 4 and 5.</p>
             </details>
           </div>
         </div>
@@ -273,9 +266,9 @@
       <section class="section" aria-label="Get started">
         <div class="container">
           <div class="cta-band">
-            <h2>Ready to stop losing count?</h2>
-            <p>Add your first pattern in under a minute. It's free, forever.</p>
-            <a class="btn btn-primary btn-lg" href="/app/">Start Tracking — Free</a>
+            <h2>Ready for your first stitch?</h2>
+            <p>Start with the chain stitch. A few short lessons later, you can make your first little project.</p>
+            <a class="btn btn-primary btn-lg" href="/stitches/chain/">Start lesson 1</a>
           </div>
         </div>
       </section>
