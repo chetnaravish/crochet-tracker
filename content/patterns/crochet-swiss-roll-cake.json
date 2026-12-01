@@ -7,7 +7,7 @@
   "hook": "3 mm",
   "terms": "US",
   "slug": "crochet-swiss-roll-cake",
-  "title": "Crochet Swiss Roll Cake Slice",
+  "title": "Crochet Swiss Roll",
   "name": "Swiss Roll Slice",
   "seoTitle": "Crochet Swiss Roll Pattern – Cake Slice Play Food, Free PDF",
   "description": "Free crochet swiss roll pattern: a cake slice with whipped cream and a cherry, made from two rolled strips. Fun play food or a keychain. Free PDF.",
@@ -17,11 +17,15 @@
     "dark": "#3e2414",
     "cream": "#fbf3ea"
   },
-  "yarn": "Cotton yarn in a cake colour, white, red and green",
+  "yarn": "Cotton yarn in any colours",
   "materialsTable": [
     {
       "item": "Yarn",
-      "details": "Cotton yarn: cake colour (brown or pink), white, red and green"
+      "details": "Cotton yarn in any colours you like: one for the cake, one for the cream, one for the cherry and one for the leaf"
+    },
+    {
+      "item": "My colours",
+      "details": "I am using turquoise for the cake, white for the cream and red for the cherry (the ones in the photo)"
     },
     {
       "item": "Hook",
@@ -73,7 +77,7 @@
       "rounds": [
         {
           "r": "Row 1",
-          "text": "With white: ch 48. Skip 2 ch, dc in each ch, leaving the last 2 loops.",
+          "text": "With the cream colour: ch 48. Skip 2 ch, dc in each ch, leaving the last 2 loops.",
           "count": ""
         },
         {
@@ -88,7 +92,7 @@
       "rounds": [
         {
           "r": "R1",
-          "text": "With white: magic ring, ch 1, 10 sc in the ring, sl st.",
+          "text": "With the cream colour: magic ring, ch 1, 10 sc in the ring, sl st.",
           "count": "10"
         },
         {
@@ -103,7 +107,7 @@
       "rounds": [
         {
           "r": "R1",
-          "text": "With red: magic ring, ch 1, 6 sc (no sl st, work in a spiral).",
+          "text": "With the cherry colour: magic ring, ch 1, 6 sc (no sl st, work in a spiral).",
           "count": "6"
         },
         {
@@ -133,14 +137,14 @@
       "rounds": [
         {
           "r": "Row 1",
-          "text": "With green: ch 6. Skip 1 ch, sl st, hdc, hdc, (sl st, ch 1, sl st) in the next ch, hdc, dc, hdc, sl st, sl st, ch 1. Fasten off.",
+          "text": "With the leaf colour: ch 6. Skip 1 ch, sl st, hdc, hdc, (sl st, ch 1, sl st) in the next ch, hdc, dc, hdc, sl st, sl st, ch 1. Fasten off.",
           "count": ""
         }
       ]
     }
   ],
   "finishing": [
-    "Lay the white strip on top of the cake strip and roll them up tightly together into a spiral.",
+    "Lay the cream strip on top of the cake strip and roll them up tightly together into a spiral.",
     "Sew the end of the roll in place so it does not unroll.",
     "Sew the whipped cream on top, the cherry on the cream and the leaf next to the cherry."
   ],
@@ -159,7 +163,11 @@
     }
   ],
   "image": {
-    "type": "illustration",
+    "type": "photo",
+    "src": "/images/patterns/crochet-swiss-roll-cake.webp",
+    "alt": "Crochet swiss roll keychain: a turquoise and white spiral cake slice with white cream and a red cherry on a keyring, held in a hand",
+    "width": 720,
+    "height": 900,
     "art": "coaster"
   }
 }

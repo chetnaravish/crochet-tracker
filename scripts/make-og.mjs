@@ -21,7 +21,8 @@ function lines(text, max = 14) {
 
 fs.mkdirSync('public/og', { recursive: true });
 for (const p of loadPatterns()) {
-  if (p.draft || !p.image?.art) continue;
+  const photo = p.image?.type === 'photo' && p.image.src && fs.existsSync(`public${p.image.src}`) ? `public${p.image.src}` : null;
+  if (p.draft || (!photo && !p.image?.art)) continue;
   const accent = p.theme?.accent || '#b4436c';
   const dark = p.theme?.dark || '#3a2a30';
   const title = lines(p.title);
@@ -31,8 +32,8 @@ for (const p of loadPatterns()) {
   <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fffaf4"/><stop offset="1" stop-color="${p.theme?.cream || '#fbe3ec'}"/></linearGradient></defs>
   <rect width="1200" height="630" fill="url(#g)"/>
   <rect x="0" y="0" width="1200" height="14" fill="${accent}"/>
-  <rect x="60" y="75" width="500" height="480" rx="48" fill="${BG[p.image.art] || '#f8d4df'}"/>
-  <svg x="70" y="130" width="480" height="360" viewBox="0 0 240 180">${cardArt(p.image.art)}</svg>
+  <rect x="60" y="75" width="500" height="480" rx="48" fill="${photo ? '#fff' : BG[p.image.art] || '#f8d4df'}"/>
+  ${photo ? '' : `<svg x="70" y="130" width="480" height="360" viewBox="0 0 240 180">${cardArt(p.image.art)}</svg>`}
   <text x="620" y="${top - 70}" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="3" fill="${accent}">FREE CROCHET PATTERN</text>
   ${title.map((l, i) => `<text x="620" y="${top + i * 72}" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="${dark}">${esc(l)}</text>`).join('\n  ')}
   <text x="620" y="${top + title.length * 72 - 10}" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#6e5961">${esc(facts)}</text>
@@ -40,6 +41,13 @@ for (const p of loadPatterns()) {
   <text x="810" y="${top + title.length * 72 + 72}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#fff">Printable · Open in Tracker</text>
   <text x="1140" y="590" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#6e5961">Crochet Tracker</text>
 </svg>`;
-  await sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true }).toFile(`public/og/${p.slug}.png`);
+  let img = sharp(Buffer.from(svg));
+  if (photo) {
+    // The real photo in the rounded box on the left.
+    const mask = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="500" height="480"><rect width="500" height="480" rx="48"/></svg>');
+    const pic = await sharp(photo).resize(500, 480, { fit: 'cover' }).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+    img = sharp(await img.png().toBuffer()).composite([{ input: pic, left: 60, top: 75 }]);
+  }
+  await img.png({ compressionLevel: 9, palette: !photo }).toFile(`public/og/${p.slug}.png`);
   console.log('og:', p.slug);
 }

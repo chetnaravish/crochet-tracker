@@ -1126,11 +1126,39 @@ mark { background: var(--yarn-butter); color: inherit; border-radius: 3px; paddi
 @keyframes st-fade { from { opacity: 0; } }
 @media print { .st-pop, .st-pop-back { display: none !important; } .pp a.ab { text-decoration: none; background: none; } }
 .pp-steps-title { margin-top: 16px !important; }
-.pp-steps { margin: 0; padding: 0; list-style: none; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
-.pp-steps li { display: flex; align-items: stretch; margin: 0; }
-.pp-steps li + li { border-top: 1px solid var(--border); }
-.pp-step-no { flex: none; display: grid; place-items: center; width: 2.6em; background: var(--pp-accent); color: #fff; font-weight: 800; }
-.pp-steps li > span:last-child { padding: 10px 14px; }
+/* Pattern rounds as step cards, like the stitch lessons (1 Dec 2026) */
+.pp ol.howto { margin: 0; }
+.pp ol.howto li { text-align: left; }
+.pp ol.howto li::before { background: var(--pp-cream); color: var(--pp-dark); }
+.pp ol.pp-rounds { counter-reset: none; }
+.pp ol.pp-rounds li { padding: 14px 18px 14px 20px; border-left: 5px solid var(--pp-accent); }
+.pp ol.pp-rounds li::before { display: none; }
+.pp ol.pp-rounds li strong { color: var(--pp-dark); margin: 0; }
+.pp ol.pp-steps { gap: 6px; }
+.pp ol.pp-steps li { padding: 8px 14px 8px 52px; }
+.pp ol.pp-steps li::before { top: 6px; left: 12px; width: 28px; height: 28px; font-size: 0.9rem; }
+.pp-r-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-bottom: 4px; }
+.pp-r-head .step-check { margin: 0; }
+.pp ol.pp-rounds { gap: 10px; }
+.pp-materials { gap: 6px; }
+.pp-materials li { padding: 8px 14px; }
+.pp-tick { display: none; }
+.pp-before { margin: 12px 0 18px; }
+.pp-before p { margin: 0 0 6px !important; }
+.pp-materials { margin: 12px 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.pp-materials li { padding: 10px 14px; border-radius: var(--radius-sm); background: var(--pp-cream); }
+.pp-abbr-box { margin-top: 8px; }
+.pp-abbr-box .pp-abbr { margin-top: 6px; }
+@media print {
+  .pp ol.howto { gap: 6px; }
+  .pp ol.howto li { padding: 6px 10px 6px 34px; border: 1px solid #999; border-left-width: 1px; position: relative; }
+  .pp ol.pp-rounds li { padding-left: 34px; }
+  .pp-tick { display: block; position: absolute; left: 10px; top: 9px; width: 14px; height: 14px; border: 1.5px solid #000; border-radius: 3px; }
+  .pp .step-check { background: none; padding: 0; margin-top: 2px; color: #000; }
+  .pp ol.howto li, .pp-materials li { break-inside: avoid; }
+  .pp-abbr-box::details-content { content-visibility: visible; display: block; }
+  .pp-abbr-box summary { list-style: none; font-weight: 800; }
+}
 .pp-short { padding: 12px 16px; border-radius: var(--radius-sm); background: var(--pp-cream); font-weight: 700; }
 
 .pp-chart-body { display: grid; gap: 16px; align-items: center; }
@@ -1968,4 +1996,91 @@ ol.howto li strong { display: block; margin-bottom: 4px; font-family: var(--font
 @media (min-width: 720px) {
   ol.howto li.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 20px; align-items: start; }
   ol.howto li.has-photo .step-photo { margin: 0; }
+}
+
+/* ---------- Pattern pages, phone first (1 Dec 2026) ----------
+   Small square photo, a plain title, compact bar and buttons. Bigger screens
+   only get a little more room. */
+.pp-paper { padding: 26px 16px 22px; }
+.pp-paper::before { height: 8px; }
+.pp-cover h1.pp-name { display: block; margin: 0; color: var(--pp-dark); font-size: clamp(1.45rem, 5.6vw, 2rem); font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+.pp-photo { margin: 16px auto 18px; width: min(68vw, 260px); max-width: none; }
+.pp-photo img, .pp-photo svg, .pp-photo .art { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 55%; border-radius: var(--radius); }
+.pp-bar div { padding: 8px 6px; }
+.pp-bar dt { font-size: 0.68rem; }
+.pp-bar dd { font-size: 0.95rem; }
+.pp-lead { margin-top: 14px; font-size: 1rem; line-height: 1.6; }
+.pp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; max-width: 24rem; }
+.pp-actions .btn { min-height: 44px; padding: 8px 12px; font-size: 0.95rem; }
+.pp-actions .pp-btn-main { grid-column: 1 / -1; }
+.pp-pdf-note { margin-top: 10px; font-size: 0.85rem; }
+.pp-block { margin-top: 28px; padding-top: 20px; }
+.pp-block h2 { font-size: 1.35rem; }
+.pp-block h3 { font-size: 1.08rem; margin: 18px 0 8px; }
+.pp ol.pp-rounds li { padding: 12px 14px 12px 16px; border-left-width: 4px; }
+.pp ol.howto li strong { font-size: 1rem; }
+.pp-chart-body .fig-round { max-width: 280px; }
+@media (min-width: 640px) {
+  .pp-paper { padding: 40px 44px 32px; }
+  .pp-photo { width: 300px; }
+  .pp-actions { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; }
+  .pp-block h2 { font-size: 1.6rem; }
+  .pp-chart-body .fig-round { max-width: 320px; }
+}
+@media print { .pp-photo { width: 200px; } .pp-paper { padding: 12px 0 0; } }
+/* Pattern cards: 2 small cards per row on phones, square pictures (1 Dec 2026) */
+@media (max-width: 559px) {
+  .pcard-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pcard { border-radius: var(--radius); }
+  .pcard-img { aspect-ratio: 1; }
+  .pcard-tag { top: 6px; left: 6px; padding: 2px 7px; font-size: 0.62rem; }
+  .pcard-body { padding: 10px 10px 12px; gap: 6px; }
+  .pcard-body h3 { font-size: 0.92rem; line-height: 1.3; font-weight: 600; }
+  .pcard-go { display: none; }
+}
+
+/* ---------- Phone first, whole site (1 Dec 2026) ----------
+   Same design, just tighter on small screens: less empty space, 2 cards per
+   row where the cards are short, one-line breadcrumb. */
+@media (max-width: 559px) {
+  .section { padding-block: 32px; }
+  .section-head { margin-bottom: 18px; }
+  .section-head p { font-size: 0.98rem; }
+
+  /* One-line breadcrumb: the middle steps shrink first, the current page keeps its name */
+  .crumbbar-inner { min-height: 50px; gap: 10px; }
+  .back-link { min-height: 40px; padding: 0 12px 0 6px; font-size: 0.92rem; }
+  .breadcrumbs ol { flex-wrap: nowrap; overflow: hidden; font-size: 0.84rem; gap: 4px; }
+  .breadcrumbs li { white-space: nowrap; }
+  .breadcrumbs li:not(:last-child) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .breadcrumbs li:first-child:not(:only-child):not(:nth-last-child(2)) { display: none; }
+  .breadcrumbs li:first-child:not(:only-child):not(:nth-last-child(2)) + li::before { content: none; }
+  .breadcrumbs li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Short cards: 2 per row */
+  .grid { gap: 10px; }
+  .grid-4, .grid-3.cards-motion { grid-template-columns: 1fr 1fr; }
+  .tile { padding: 14px; }
+  .tile h3 { margin-top: 8px; font-size: 1rem; line-height: 1.3; }
+  .grid-4 .tile h3 { margin-top: 0; }
+  .tile p { font-size: 0.86rem; line-height: 1.45; }
+  .tile .more { display: inline-block; margin-top: 6px; font-size: 0.88rem; }
+  .tile-icon { width: 40px; height: 40px; border-radius: 12px; font-size: 1.25rem; }
+
+  /* Install cards: icon next to the heading */
+  .install-grid { grid-template-columns: 1fr; }
+  .install-grid .tile { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; }
+  .install-grid .tile h3 { margin: 0; }
+  .install-grid .tile > :not(.tile-icon):not(h3) { grid-column: 1 / -1; margin-top: 8px; }
+
+  .checklist { gap: 8px; }
+  .checklist li { padding: 12px 14px 12px 50px; }
+  .checklist li::before { left: 12px; top: 12px; width: 26px; height: 26px; }
+
+  .steps-anim li { padding: 30px 16px 16px; }
+  .steps-anim .step-art { width: auto; max-width: 100%; height: 130px; align-self: center; }
+
+  /* Hero phone demo a little smaller */
+  .stage { gap: 16px; }
+  .phone { zoom: 0.86; }
 }

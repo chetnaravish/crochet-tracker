@@ -99,7 +99,11 @@
     }
   ],
   "image": {
-    "type": "illustration",
+    "type": "photo",
+    "src": "/images/patterns/crochet-flower-belt.webp",
+    "alt": "Crochet flower belt with small red and white five-petal flowers woven through the belt loops of black jeans, tied in a red bow with a flower at each end",
+    "width": 720,
+    "height": 900,
     "art": "flower"
   }
 }

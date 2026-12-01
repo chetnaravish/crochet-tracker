@@ -142,6 +142,26 @@ function abbrTable(keys) {
   return `<table class="pp-abbr"><tbody>${rows.join('')}</tbody></table>`;
 }
 
+// "R1" -> "Round 1", "Rnd 5" -> "Round 5", "R5–R8" -> "Rounds 5–8". Anything else
+// ("Row 1", "Ring", "End") is shown as written.
+export function roundLabel(r) {
+  const s = String(r || '').trim();
+  const range = s.match(/^R(?:nd|ound)?s?\s*(\d+)\s*[–-]\s*(?:R(?:nd|ound)?\s*)?(\d+)$/i);
+  if (range) return `Rounds ${range[1]}–${range[2]}`;
+  const one = s.match(/^R(?:nd|ound)?\s*(\d+)$/i);
+  return one ? `Round ${one[1]}` : s;
+}
+
+// The stitch count under a step: "12" -> "✓ 12 stitches", "5 petals" -> "✓ 5 petals".
+function countCheck(count) {
+  const c = String(count || '').trim();
+  if (!c) return '';
+  const text = /^\d+$/.test(c) ? `${c} stitch${c === '1' ? '' : 'es'}` : c;
+  return `<span class="step-check">✓ ${esc(text)}</span>`;
+}
+
+// One pattern part (e.g. "Part 1: Centre"). Rounds are written like the steps
+// on the stitch lessons: a card per round, the instruction, then the count.
 function sectionHtml(s) {
   const rounds = s.rounds.filter((r) => !r.hidden);
   return `
@@ -149,14 +169,11 @@ function sectionHtml(s) {
             ${s.title ? `<h3>${esc(s.title)}${s.colourName ? ` <span class="pp-part-colour">(${esc(s.colourName)})</span>` : ''}${s.make > 1 ? ` <span class="pp-make">Make ${s.make}</span>` : ''}</h3>` : ''}
             ${s.note ? `<p class="pp-note">${para(s.note)}</p>` : ''}
             ${(s.intro || []).map((t) => `<p>${para(t)}</p>`).join('')}
-            ${rounds.length ? `<div class="pp-table-wrap"><table class="pp-rounds">
-              <thead><tr><th scope="col" class="tick-col"><span class="visually-hidden">Done</span></th><th scope="col">Round</th><th scope="col">Instructions</th><th scope="col" class="num">Sts</th></tr></thead>
-              <tbody>
-                ${rounds.map((r) => `<tr><td class="tick-col"><span class="tick" aria-hidden="true"></span></td><th scope="row">${esc(r.r)}</th><td>${markAbbr(r.text)}</td><td class="num">${esc(r.count)}</td></tr>`).join('\n                ')}
-              </tbody>
-            </table></div>` : ''}
+            ${rounds.length ? `<ol class="howto pp-rounds" role="list">
+                ${rounds.map((r) => `<li><span class="pp-tick" aria-hidden="true"></span><span class="pp-r-head"><strong>${esc(roundLabel(r.r))}</strong>${countCheck(r.count)}</span>${markAbbr(r.text)}</li>`).join('\n                ')}
+            </ol>` : ''}
             ${s.steps?.length ? `<p class="pp-steps-title"><b>${esc(s.stepsTitle || 'Steps:')}</b></p>
-            <ol class="pp-steps" role="list">${s.steps.map((t, i) => `<li><span class="pp-step-no">${i + 1}</span><span>${markAbbr(t)}</span></li>`).join('')}</ol>` : ''}
+            <ol class="howto pp-steps" role="list">${s.steps.map((t) => `<li>${markAbbr(t)}</li>`).join('')}</ol>` : ''}
             ${(s.after || []).map((t) => `<p>${para(t)}</p>`).join('')}
             ${s.short ? `<p class="pp-short">${para(s.short)}</p>` : ''}
           </section>`;
@@ -187,8 +204,9 @@ export function renderPattern(p) {
     priority: '0.8',
     // Share image made by `npm run og` (falls back to the site image if missing).
     ...(fs.existsSync(`public/og/${p.slug}.png`)
-      ? { ogImage: `/og/${p.slug}.png`, ogImageAlt: `${p.title}: free beginner crochet pattern (illustration)` }
+      ? { ogImage: `/og/${p.slug}.png`, ogImageAlt: p.image?.type === 'photo' ? `${p.title}: free crochet pattern` : `${p.title}: free beginner crochet pattern (illustration)` }
       : {}),
+    ...(p.image?.type === 'photo' && p.image.src ? { photo: p.image.src } : {}),
     ...(p.draft ? { noindex: true } : {}),
   };
   const hasPdf = fs.existsSync(`public/pdf/${p.slug}.pdf`);
@@ -198,7 +216,7 @@ export function renderPattern(p) {
   const steps = trackerSteps(p);
   const isPhoto = p.image?.type === 'photo';
   const art = isPhoto
-    ? `<img src="${esc(p.image.src)}" alt="${esc(p.image.alt)}" width="1200" height="1200" loading="eager">`
+    ? `<img src="${esc(p.image.src)}" alt="${esc(p.image.alt || p.title)}" width="${p.image.width || 720}" height="${p.image.height || 900}" loading="eager" fetchpriority="high">`
     : p.image?.art === 'sunflower'
       ? sunflowerArt()
       : p.image?.art
@@ -229,9 +247,8 @@ export function renderPattern(p) {
 
         <div class="pp-paper">
           <header class="pp-cover">
-            <h1><span class="pp-name">${esc(p.name || p.title)}</span>${p.subtitle ? `<span class="pp-sub">${esc(p.subtitle)}</span>` : ''}</h1>
-            ${p.tagline ? `<p class="pp-tagline">${esc(p.tagline)}</p>` : ''}
-            <figure class="pp-photo">
+            <h1 class="pp-name">${esc(p.title)}</h1>
+            <figure class="pp-photo${isPhoto ? ' is-photo' : ''}">
               ${art}
               ${isPhoto ? '' : '<figcaption class="no-print"><span class="badge">Illustration</span> Real photo coming soon</figcaption>'}
             </figure>
@@ -254,38 +271,39 @@ export function renderPattern(p) {
                 Free PDF
               </a>` : ''}
             </div>
-            ${hasPdf ? `<p class="pp-pdf-note no-print">Free printable PDF of this crochet pattern${chartRounds.length ? ', with the round diagram' : ''}. Tap <strong>Free PDF</strong> to preview it, then download it if you like it. You can also read all our patterns together in the <a href="/free-patterns/#pdf" data-pdf-view="book">free crochet pattern book</a> (view only).</p>` : ''}
+            ${hasPdf ? `<p class="pp-pdf-note no-print">Tap <strong>Free PDF</strong> to preview the printable pattern, then download it.</p>` : ''}
             ${SHOW_PIN_BUTTON ? `<p class="pp-pin no-print"><a class="pin-btn" href="${esc(pinUrl)}" target="_blank" rel="noopener" data-pin-save>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e60023"/><path fill="#fff" d="M12.3 5.5c-3.9 0-5.8 2.8-5.8 5.1 0 1.4.5 2.6 1.6 3.1.2.1.4 0 .4-.2l.2-.6c0-.2 0-.3-.1-.5-.3-.4-.5-.9-.5-1.6 0-2.1 1.6-3.9 4.1-3.9 2.2 0 3.5 1.4 3.5 3.2 0 2.4-1.1 4.4-2.6 4.4-.9 0-1.5-.7-1.3-1.6.2-1 .7-2.2.7-2.9 0-.7-.4-1.2-1.1-1.2-.9 0-1.6.9-1.6 2.2 0 .8.3 1.3.3 1.3l-1 4.4c-.3 1.3 0 2.9 0 3.1 0 .1.1.1.2 0 .1-.1 1-1.3 1.4-2.5l.5-2c.3.5 1 .9 1.8.9 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.7-4.3Z"/></svg>
               Save to Pinterest</a></p>` : ''}
             <p class="open-status" aria-live="polite"></p>
           </header>
 
+          ${chartRounds.length ? `<section class="pp-block pp-chart" aria-labelledby="chart-h">
+            <h2 id="chart-h">Round chart</h2>
+            ${p.chartNote ? `<p class="pp-note">${esc(p.chartNote)}</p>` : ''}
+            <div class="pp-chart-body">${roundChart(chartRounds, `Round chart for the ${p.title}`)}${legend(chartSymbols(p))}</div>
+          </section>` : ''}
+
           <section class="pp-block" aria-labelledby="begin-h">
-            <h2 id="begin-h">Before You Begin</h2>
-            <h3>Materials</h3>
-            <table class="pp-materials"><tbody>${materials.map(([k, v]) => `<tr>${k ? `<th scope="row">${esc(k)}</th>` : ''}<td${k ? '' : ' colspan="2"'}>${esc(v)}</td></tr>`).join('')}</tbody></table>
-            <h3>Abbreviations <span class="pp-muted">(<a href="/guides/us-vs-uk-crochet-terms/">${esc(p.terms)} terms</a>)</span></h3>
-            ${abbrTable(p.abbreviations || [])}
-            <p class="pp-small no-print">Tap a stitch name to learn it. All terms: <a href="/crochet-abbreviations/">crochet abbreviations chart</a>.</p>
-            ${p.notes?.length ? `<h3>Good to Know</h3><ul class="pp-list">${p.notes.map((n) => `<li>${para(n)}</li>`).join('')}</ul>` : ''}
+            <h2 id="begin-h">What you need</h2>
+            <ul class="pp-materials" role="list">${materials.map(([k, v]) => `<li>${k ? `<b>${esc(k)}:</b> ` : ''}${esc(v)}</li>`).join('')}</ul>
+            <details class="howto-terms pp-abbr-box">
+              <summary class="howto-terms-title">Stitches used in this pattern (${esc(p.terms)} terms)</summary>
+              ${abbrTable(p.abbreviations || [])}
+              <p class="pp-small no-print">Tap a stitch name to learn it. All terms: <a href="/crochet-abbreviations/">crochet abbreviations chart</a>. UK patterns use other names, see <a href="/guides/us-vs-uk-crochet-terms/">US vs UK terms</a>.</p>
+            </details>
           </section>
 
           <section class="pp-block" aria-labelledby="pattern">
             <h2 id="pattern">The Pattern</h2>
-            ${stitchData ? `<p class="pp-tap-hint no-print"><span aria-hidden="true">👆</span> Tap an underlined stitch, like <span class="ab">${sectionsHtml.match(/data-st="\w+">([^<]+)</)[1]}</span>, to see how it's made without leaving the pattern.</p>` : ''}
+            ${p.notes?.length ? `<div class="callout pp-before"><p><strong>Before you start:</strong></p><ul class="pp-list">${p.notes.map((n) => `<li>${para(n)}</li>`).join('')}</ul></div>` : ''}
+            ${stitchData ? `<p class="pp-tap-hint no-print"><span aria-hidden="true">👆</span> Tap an underlined stitch, like <span class="ab">${sectionsHtml.match(/data-st="\w+">([^<]+)</)[1]}</span>, to see how it's made.</p>` : ''}
             ${sectionsHtml}
           </section>
 
           ${p.finishing?.length || p.variations ? `<section class="pp-block" aria-labelledby="finish-h">
-            ${p.finishing?.length ? `<h3 id="finish-h">Finishing</h3><ol class="pp-numbered">${p.finishing.map((f) => `<li>${para(f)}</li>`).join('')}</ol>` : ''}
+            ${p.finishing?.length ? `<h2 id="finish-h">Finishing</h2><ol class="howto pp-finish" role="list">${p.finishing.map((f) => `<li>${para(f)}</li>`).join('')}</ol>` : ''}
             ${p.variations ? `<h3>Variations</h3><p>${para(p.variations)}</p>` : ''}
-          </section>` : ''}
-
-          ${chartRounds.length ? `<section class="pp-block pp-chart" aria-labelledby="chart-h">
-            <h3 id="chart-h">Round chart (crochet diagram)</h3>
-            ${p.chartNote ? `<p class="pp-note">${esc(p.chartNote)}</p>` : ''}
-            <div class="pp-chart-body">${roundChart(chartRounds, `Round chart for the ${p.title}`)}${legend(chartSymbols(p))}</div>
           </section>` : ''}
 
           ${p.tested ? `<p class="tested">${esc(p.tested)}</p>` : ''}
@@ -354,7 +372,7 @@ export function cardArt(kind) {
 }
 // A real photo (added in the admin panel) replaces the illustration.
 const card = (href, title, kind, photo) =>
-  `<a class="pcard" href="${href}"><div class="pcard-img ${photo ? 'pcard-photo' : CARD_BG[kind] || 'bg-rose'}">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : `<svg viewBox="0 0 240 180" aria-hidden="true">${cardArt(kind)}</svg><span class="pcard-tag">Illustration</span>`}</div><div class="pcard-body"><h3>${esc(title)}</h3><span class="pcard-go" aria-hidden="true">→</span></div></a>`;
+  `<a class="pcard" href="${href}"><div class="pcard-img ${photo ? 'pcard-photo' : CARD_BG[kind] || 'bg-rose'}">${photo ? `<img src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" width="${photo.width || 720}" height="${photo.height || 900}" loading="lazy" decoding="async">` : `<svg viewBox="0 0 240 180" aria-hidden="true">${cardArt(kind)}</svg><span class="pcard-tag">Illustration</span>`}</div><div class="pcard-body"><h3>${esc(title)}</h3><span class="pcard-go" aria-hidden="true">→</span></div></a>`;
 
 // One card per published pattern, ordered by "order" in the JSON, then by title.
 // With a list of slugs: only those patterns, in the order of the list.
@@ -363,7 +381,7 @@ export function patternCards(patterns, slugs = null) {
   return pick
     .filter((p) => !p.draft)
     .sort((a, b) => (slugs ? 0 : (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title)))
-    .map((p) => card(`/free-patterns/${p.slug}/`, p.title, p.image?.art || 'ball', p.image?.type === 'photo' && p.image.src))
+    .map((p) => card(`/free-patterns/${p.slug}/`, p.title, p.image?.art || 'ball', p.image?.type === 'photo' && p.image.src ? p.image : null))
     .join('');
 }
 

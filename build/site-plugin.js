@@ -115,7 +115,7 @@ function articleSchema(html, meta) {
     '@type': 'Article',
     headline: h1Text(html),
     description: meta.description,
-    image: abs(meta.ogImage || OG_IMAGE),
+    image: meta.photo ? [abs(meta.photo), abs(meta.ogImage || OG_IMAGE)] : abs(meta.ogImage || OG_IMAGE),
     datePublished: meta.date || '2026-10-30',
     dateModified: meta.modified || meta.date || '2026-10-30',
     author: org,
