@@ -4,6 +4,7 @@
   "tagline": "Free crochet pattern | Leftover yarn | Printable",
   "date": "2026-11-04",
   "level": "Easy",
+  "category": "Charm",
   "hook": "3 mm",
   "terms": "US",
   "slug": "crochet-butterfly-charm",
@@ -83,7 +84,7 @@
     }
   ],
   "image": {
-    "type": "illustration",
+    "type": "none",
     "art": "flower"
   }
 }

@@ -4,6 +4,7 @@
   "tagline": "Free crochet pattern | Leftover yarn | Printable",
   "date": "2026-11-04",
   "level": "Beginner",
+  "category": "Keychain",
   "hook": "3 mm",
   "terms": "US",
   "slug": "crochet-swiss-roll-cake",
@@ -168,6 +169,7 @@
     "alt": "Crochet swiss roll keychain: a turquoise and white spiral cake slice with white cream and a red cherry on a keyring, held in a hand",
     "width": 720,
     "height": 900,
-    "art": "coaster"
+    "art": "coaster",
+    "card": "/images/patterns/crochet-swiss-roll-cake-card.webp"
   }
 }

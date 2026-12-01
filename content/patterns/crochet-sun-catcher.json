@@ -4,6 +4,7 @@
   "tagline": "Free crochet pattern | Leftover yarn | Printable",
   "date": "2026-11-04",
   "level": "Beginner",
+  "category": "Decoration",
   "hook": "3 mm",
   "terms": "US",
   "slug": "crochet-sun-catcher",
@@ -120,7 +121,7 @@
     }
   ],
   "image": {
-    "type": "illustration",
+    "type": "none",
     "art": "sunflower"
   }
 }

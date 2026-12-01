@@ -4,6 +4,7 @@
   "tagline": "Free crochet pattern | Leftover yarn | Printable",
   "date": "2026-11-04",
   "level": "Easy",
+  "category": "Amigurumi",
   "hook": "3 mm",
   "terms": "US",
   "slug": "crochet-mini-bear",
@@ -182,7 +183,7 @@
     }
   ],
   "image": {
-    "type": "illustration",
+    "type": "none",
     "art": "ball"
   }
 }

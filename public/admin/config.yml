@@ -134,21 +134,30 @@ collections:
       - name: image
         label: Picture
         widget: object
-        hint: Use your own photo. Until you have one, pick an illustration (it is marked "Illustration" on the page).
+        hint: Use your own photo. Until you have one, choose "Photo coming soon" (the illustrations only fit a few patterns).
         fields:
           - name: type
             label: Picture type
             widget: select
             options:
               - { label: My photo, value: photo }
-              - { label: Illustration (until I have a photo), value: illustration }
-            default: illustration
+              - { label: Photo coming soon, value: none }
+              - { label: Illustration (only if it matches), value: illustration }
+            default: none
           - name: src
             label: Photo
             hint: Daylight, plain background. It is resized automatically.
             widget: image
             required: false
             choose_url: false
+          - name: card
+            label: Card photo (optional, a close-up of the project for the pattern cards)
+            hint: Tall 4:5 picture. If empty, the main photo is used.
+            widget: image
+            required: false
+            choose_url: false
+          - { name: width, label: Photo width (px), widget: number, required: false }
+          - { name: height, label: Photo height (px), widget: number, required: false }
           - name: alt
             label: Photo description (for blind readers and Google)
             hint: 'e.g. "Pink crochet heart keychain on a white table"'
@@ -170,6 +179,11 @@ collections:
         widget: select
         options: [Beginner, Easy, Intermediate, Advanced]
         default: Beginner
+      - name: category
+        label: 'Type (shown on the card, e.g. "Keychain · Beginner")'
+        widget: select
+        options: [Keychain, Charm, Flower, Amigurumi, Coaster, Hair clip, Hair tie, Belt, Anklet, Bag, Decoration, Play food, Other]
+        required: false
       - { name: time, label: 'Time (e.g. "About 30 minutes")', widget: string, required: false }
       - { name: hook, label: 'Hook (e.g. "3 mm")', widget: string }
       - { name: yarn, label: 'Yarn (e.g. "Cotton DK, brown and yellow")', widget: string }

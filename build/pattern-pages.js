@@ -215,7 +215,8 @@ export function renderPattern(p) {
   const notes = (p.notes || []).join(' ');
   const steps = trackerSteps(p);
   const isPhoto = p.image?.type === 'photo';
-  const art = isPhoto
+  const soon = !isPhoto && (p.image?.type === 'none' || !p.image?.art);
+  const art = soon ? comingSoonArt(p, 'pp-soon') : isPhoto
     ? `<img src="${esc(p.image.src)}" alt="${esc(p.image.alt || p.title)}" width="${p.image.width || 720}" height="${p.image.height || 900}" loading="eager" fetchpriority="high">`
     : p.image?.art === 'sunflower'
       ? sunflowerArt()
@@ -250,7 +251,7 @@ export function renderPattern(p) {
             <h1 class="pp-name">${esc(p.title)}</h1>
             <figure class="pp-photo${isPhoto ? ' is-photo' : ''}">
               ${art}
-              ${isPhoto ? '' : '<figcaption class="no-print"><span class="badge">Illustration</span> Real photo coming soon</figcaption>'}
+              ${isPhoto || soon ? '' : '<figcaption class="no-print"><span class="badge">Illustration</span> Real photo coming soon</figcaption>'}
             </figure>
             <dl class="pp-bar">
               ${[['Skill level', p.level], ['Time', p.time], ['Size', p.size], ['Hook', p.hook]]
@@ -371,17 +372,41 @@ export function cardArt(kind) {
   }
 }
 // A real photo (added in the admin panel) replaces the illustration.
-const card = (href, title, kind, photo) =>
-  `<a class="pcard" href="${href}"><div class="pcard-img ${photo ? 'pcard-photo' : CARD_BG[kind] || 'bg-rose'}">${photo ? `<img src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" width="${photo.width || 720}" height="${photo.height || 900}" loading="lazy" decoding="async">` : `<svg viewBox="0 0 240 180" aria-hidden="true">${cardArt(kind)}</svg><span class="pcard-tag">Illustration</span>`}</div><div class="pcard-body"><h3>${esc(title)}</h3><span class="pcard-go" aria-hidden="true">→</span></div></a>`;
+// A neutral "photo coming soon" picture for patterns without a real photo or a
+// matching illustration: a plain yarn ball in the pattern's colour, so the card
+// never shows a different project.
+export function comingSoonArt(p, cls = '') {
+  const a = p.theme?.accent || '#b4436c';
+  const bg = p.theme?.cream || '#fbe3ec';
+  return `<svg class="${cls}" viewBox="0 0 240 300" role="img" aria-label="Photo of the ${esc(p.title)} coming soon"><rect width="240" height="300" fill="${bg}"/><g transform="translate(120 128)"><circle r="46" fill="${a}" opacity=".9"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M-40 -18c22 8 58 8 80 0"/><path d="M-44 4c26 10 62 10 88 0"/><path d="M-36 26c20 8 52 8 72 0"/><path d="M-14 -44c-14 26-14 62 0 88"/></g><path d="M40 30c18 16 30 18 44 10" fill="none" stroke="${a}" stroke-width="3" stroke-linecap="round"/></g><text x="120" y="228" text-anchor="middle" font-family="Nunito, Segoe UI, sans-serif" font-size="17" font-weight="800" fill="#6e5961">Photo coming soon</text></svg>`;
+}
 
-// One card per published pattern, ordered by "order" in the JSON, then by title.
-// With a list of slugs: only those patterns, in the order of the list.
+// Card picture: the tight product photo, a matching illustration, or "photo coming soon".
+function cardPicture(p) {
+  const img = p.image || {};
+  if (img.type === 'photo' && img.src) {
+    return `<div class="pcard-img pcard-photo"><img src="${esc(img.card || img.src)}" alt="${esc(img.alt || p.title)}" width="480" height="600" loading="lazy" decoding="async"></div>`;
+  }
+  if (img.type === 'none' || !img.art) return `<div class="pcard-img pcard-soon">${comingSoonArt(p)}</div>`;
+  return `<div class="pcard-img ${CARD_BG[img.art] || 'bg-rose'}"><svg viewBox="0 0 240 180" aria-hidden="true">${cardArt(img.art)}</svg><span class="pcard-tag">Illustration</span></div>`;
+}
+
+const card = (p) => {
+  const meta = [p.category, p.level].filter(Boolean).join(' · ');
+  return `<a class="pcard" href="/free-patterns/${p.slug}/">${cardPicture(p)}<div class="pcard-body"><div><h3>${esc(p.title)}</h3>${meta ? `<p class="pcard-meta">${esc(meta)}</p>` : ''}</div><span class="pcard-go" aria-hidden="true">→</span></div></a>`;
+};
+
+// One card per published pattern. Patterns with a real photo come first, then
+// "order" in the JSON, then the title. With a list of slugs: only those
+// patterns, photos first, otherwise in the order of the list.
+const hasPhoto = (p) => (p.image?.type === 'photo' && p.image.src ? 0 : 1);
 export function patternCards(patterns, slugs = null) {
   const pick = slugs ? slugs.map((s) => patterns.find((p) => p.slug === s)).filter(Boolean) : patterns;
   return pick
     .filter((p) => !p.draft)
-    .sort((a, b) => (slugs ? 0 : (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title)))
-    .map((p) => card(`/free-patterns/${p.slug}/`, p.title, p.image?.art || 'ball', p.image?.type === 'photo' && p.image.src ? p.image : null))
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => hasPhoto(a.p) - hasPhoto(b.p) || (slugs ? a.i - b.i : (a.p.order ?? 99) - (b.p.order ?? 99) || a.p.title.localeCompare(b.p.title)))
+    .map(({ p }) => card(p))
     .join('');
 }
 

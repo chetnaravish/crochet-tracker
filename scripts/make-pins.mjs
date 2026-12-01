@@ -6,7 +6,7 @@
 // otherwise the same illustration as the pattern card.
 import sharp from 'sharp';
 import fs from 'node:fs';
-import { loadPatterns, cardArt } from '../build/pattern-pages.js';
+import { loadPatterns, cardArt, comingSoonArt } from '../build/pattern-pages.js';
 import { SITE_NAME } from '../site.config.js';
 
 const W = 1000;
@@ -32,7 +32,8 @@ fs.mkdirSync('public/pins', { recursive: true });
 for (const p of loadPatterns()) {
   if (p.draft) continue;
   const photo = p.image?.type === 'photo' && p.image.src ? `public${p.image.src}` : null;
-  if (!photo && !p.image?.art) continue;
+  // No photo and no matching illustration: a plain "photo coming soon" yarn ball.
+  const soon = !photo && (p.image?.type === 'none' || !p.image?.art);
   if (photo && !fs.existsSync(photo)) {
     console.warn(`pins: ${p.slug}: photo ${photo} not found, skipped`);
     continue;
@@ -52,8 +53,8 @@ for (const p of loadPatterns()) {
   <rect width="${W}" height="18" fill="${accent}"/>
   <text x="${W / 2}" y="${titleY - 104}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="5" fill="${accent}">FREE CROCHET PATTERN</text>
   ${title.map((l, i) => `<text x="${W / 2}" y="${titleY + i * 94}" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="700" fill="${dark}">${esc(l)}</text>`).join('\n  ')}
-  <rect x="${PX}" y="${PY}" width="${PW}" height="${PHT}" rx="56" fill="${photo ? '#fff' : BG[p.image.art] || '#f8d4df'}"/>
-  ${photo ? '' : `<svg x="${PX + 20}" y="${PY + 60}" width="${PW - 40}" height="${PHT - 120}" viewBox="0 0 240 180">${cardArt(p.image.art)}</svg>
+  <rect x="${PX}" y="${PY}" width="${PW}" height="${PHT}" rx="56" fill="${photo ? '#fff' : soon ? cream : BG[p.image.art] || '#f8d4df'}"/>
+  ${photo ? '' : soon ? comingSoonArt(p).replace('<svg class=""', `<svg x="${PX}" y="${PY + 20}" width="${PW}" height="${PHT - 40}"`) : `<svg x="${PX + 20}" y="${PY + 60}" width="${PW - 40}" height="${PHT - 120}" viewBox="0 0 240 180">${cardArt(p.image.art)}</svg>
   <text x="${PX + 34}" y="${PY + PHT - 34}" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#6e5961" opacity=".8">Illustration</text>`}
   <text x="${W / 2}" y="1262" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="600" fill="#6e5961">${esc(facts)}</text>
   <rect x="${W / 2 - 330}" y="1300" width="660" height="88" rx="44" fill="${accent}"/>

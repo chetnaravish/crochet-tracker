@@ -3,7 +3,7 @@
 // Run with: npm run og   (output is committed; rerun after adding a pattern)
 import sharp from 'sharp';
 import fs from 'node:fs';
-import { loadPatterns, cardArt } from '../build/pattern-pages.js';
+import { loadPatterns, cardArt, comingSoonArt } from '../build/pattern-pages.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const BG = { sunflower: '#fff0c4', ball: '#f8d4df', coaster: '#d9f0e1', flower: '#e7def6' };
@@ -22,7 +22,8 @@ function lines(text, max = 14) {
 fs.mkdirSync('public/og', { recursive: true });
 for (const p of loadPatterns()) {
   const photo = p.image?.type === 'photo' && p.image.src && fs.existsSync(`public${p.image.src}`) ? `public${p.image.src}` : null;
-  if (p.draft || (!photo && !p.image?.art)) continue;
+  if (p.draft) continue;
+  const soon = !photo && (p.image?.type === 'none' || !p.image?.art);
   const accent = p.theme?.accent || '#b4436c';
   const dark = p.theme?.dark || '#3a2a30';
   const title = lines(p.title);
@@ -32,8 +33,8 @@ for (const p of loadPatterns()) {
   <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fffaf4"/><stop offset="1" stop-color="${p.theme?.cream || '#fbe3ec'}"/></linearGradient></defs>
   <rect width="1200" height="630" fill="url(#g)"/>
   <rect x="0" y="0" width="1200" height="14" fill="${accent}"/>
-  <rect x="60" y="75" width="500" height="480" rx="48" fill="${photo ? '#fff' : BG[p.image.art] || '#f8d4df'}"/>
-  ${photo ? '' : `<svg x="70" y="130" width="480" height="360" viewBox="0 0 240 180">${cardArt(p.image.art)}</svg>`}
+  <rect x="60" y="75" width="500" height="480" rx="48" fill="${photo ? '#fff' : soon ? p.theme?.cream || '#fbe3ec' : BG[p.image.art] || '#f8d4df'}"/>
+  ${photo ? '' : soon ? comingSoonArt(p).replace('<svg class=""', '<svg x="60" y="75" width="500" height="480"') : `<svg x="70" y="130" width="480" height="360" viewBox="0 0 240 180">${cardArt(p.image.art)}</svg>`}
   <text x="620" y="${top - 70}" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="3" fill="${accent}">FREE CROCHET PATTERN</text>
   ${title.map((l, i) => `<text x="620" y="${top + i * 72}" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="${dark}">${esc(l)}</text>`).join('\n  ')}
   <text x="620" y="${top + title.length * 72 - 10}" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#6e5961">${esc(facts)}</text>

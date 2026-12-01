@@ -2084,3 +2084,15 @@ ol.howto li strong { display: block; margin-bottom: 4px; font-family: var(--font
   .stage { gap: 16px; }
   .phone { zoom: 0.86; }
 }
+
+/* Pattern cards: tall 4:5 pictures so the whole photo shows (1 Dec 2026) */
+.pcard-img, .pcard-img.pcard-photo { aspect-ratio: 4 / 5; }
+.pcard-img img { object-position: center; }
+.pcard-soon svg { display: block; width: 100%; height: 100%; }
+.pcard-body > div { min-width: 0; }
+.pcard-meta { margin: 3px 0 0; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; }
+@media (max-width: 559px) {
+  .pcard-img, .pcard-img.pcard-photo { aspect-ratio: 4 / 5; }
+  .pcard-meta { font-size: 0.75rem; margin-top: 2px; }
+}
+.pp-photo svg.pp-soon { width: 70%; margin: 0 auto; aspect-ratio: 4 / 5; border-radius: var(--radius); }

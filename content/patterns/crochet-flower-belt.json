@@ -4,6 +4,7 @@
   "tagline": "Free crochet pattern | Leftover yarn | Printable",
   "date": "2026-11-04",
   "level": "Easy",
+  "category": "Belt",
   "hook": "3 mm",
   "terms": "US",
   "slug": "crochet-flower-belt",
@@ -104,6 +105,7 @@
     "alt": "Crochet flower belt with small red and white five-petal flowers woven through the belt loops of black jeans, tied in a red bow with a flower at each end",
     "width": 720,
     "height": 900,
-    "art": "flower"
+    "art": "flower",
+    "card": "/images/patterns/crochet-flower-belt-card.webp"
   }
 }
