@@ -1,0 +1,180 @@
+{
+  "draft": false,
+  "subtitle": "Free Crochet Pattern",
+  "tagline": "Free crochet pattern | Leftover yarn | Printable",
+  "date": "2026-12-03",
+  "level": "Beginner",
+  "category": "Charm",
+  "hook": "3 mm",
+  "terms": "US",
+  "slug": "crochet-evil-eye",
+  "title": "Crochet Evil Eye",
+  "name": "Evil Eye",
+  "seoTitle": "Evil Eye Crochet Pattern – Free PDF, Easy for Beginners",
+  "description": "Free evil eye crochet pattern: a flat circle in black, light blue, white and dark blue. Only 8 easy rounds with stitch counts. Free printable PDF.",
+  "lead": "A flat evil eye charm made from the middle out in single crochet. Four colours, eight easy rounds and a slip stitch edge that keeps it firm.",
+  "theme": {
+    "accent": "#2348c4",
+    "dark": "#14235c",
+    "cream": "#edf2fd"
+  },
+  "yarn": "Black, light blue, white and dark blue yarn",
+  "materialsTable": [
+    {
+      "item": "Yarn",
+      "details": "Small amounts of black, light blue, white and dark blue"
+    },
+    {
+      "item": "Hook",
+      "details": "3 mm crochet hook"
+    },
+    {
+      "item": "Tools",
+      "details": "Yarn needle, scissors, stitch marker"
+    }
+  ],
+  "abbreviations": [
+    "mr",
+    "sc",
+    "inc",
+    "sl st",
+    "ch",
+    "st"
+  ],
+  "notes": [
+    "To change colour, pull the new colour through the last 2 loops of the last stitch in the round."
+  ],
+  "sections": [
+    {
+      "title": "Black centre",
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "6 sc in mr",
+          "count": "6",
+          "chart": {
+            "type": "ring",
+            "sym": "sc",
+            "count": 6
+          }
+        },
+        {
+          "r": "R2",
+          "text": "inc x6",
+          "count": "12",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "title": "Light blue",
+      "rounds": [
+        {
+          "r": "R3",
+          "text": "(sc, inc) x6",
+          "count": "18",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 18,
+            "every": 2
+          }
+        },
+        {
+          "r": "R4",
+          "text": "(2 sc, inc) x6",
+          "count": "24",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 24,
+            "every": 3
+          }
+        }
+      ]
+    },
+    {
+      "title": "White",
+      "rounds": [
+        {
+          "r": "R5",
+          "text": "(3 sc, inc) x6",
+          "count": "30",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 30,
+            "every": 4
+          }
+        }
+      ]
+    },
+    {
+      "title": "Dark blue",
+      "rounds": [
+        {
+          "r": "R6",
+          "text": "(4 sc, inc) x6",
+          "count": "36",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 36,
+            "every": 5
+          }
+        },
+        {
+          "r": "R7",
+          "text": "(5 sc, inc) x6",
+          "count": "42",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 42,
+            "every": 6
+          }
+        },
+        {
+          "r": "R8",
+          "text": "sl st in each st around. This makes the edge firm.",
+          "count": "42"
+        }
+      ]
+    }
+  ],
+  "finishing": [
+    "For the hanging loop, ch a length of dark blue yarn and fasten it to the top edge.",
+    "Weave in the ends."
+  ],
+  "related": [
+    {
+      "title": "Simple Round Coaster",
+      "url": "/free-patterns/simple-round-coaster/"
+    },
+    {
+      "title": "Magic Ring",
+      "url": "/stitches/magic-ring/"
+    },
+    {
+      "title": "Increase (inc)",
+      "url": "/stitches/increase/"
+    },
+    {
+      "title": "Slip Stitch (sl st)",
+      "url": "/stitches/slip-stitch/"
+    }
+  ],
+  "image": {
+    "type": "photo",
+    "src": "/images/patterns/crochet-evil-eye.webp",
+    "alt": "Crochet evil eye charm: a black centre with light blue, white and dark blue rings and a dark blue hanging loop, held in a hand",
+    "width": 720,
+    "height": 900,
+    "art": "coaster",
+    "card": "/images/patterns/crochet-evil-eye-card.webp"
+  }
+}
