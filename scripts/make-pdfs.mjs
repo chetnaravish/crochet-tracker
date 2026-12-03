@@ -56,6 +56,8 @@ function bookHtml(pageOf) {
   const rows = patterns
     .map((p, i) => `<li><b>${i + 1}</b><span class="t">${p.title}<em>${p.level || ''}</em></span><span class="dots"></span><span class="pg">${pageOf ? pageOf[p.slug] : '00'}</span></li>`)
     .join('');
+  // The contents must fit on one page, so the rows get lower as patterns are added.
+  const rowHeight = Math.min(9, 222 / patterns.length).toFixed(2);
   return `${head}
   <style>
     body { background: #fff; }
@@ -73,7 +75,7 @@ function bookHtml(pageOf) {
     .book-toc h2 { font-size: 24pt; margin: 0 0 1mm; }
     .book-toc .sub { margin: 0 0 6mm; color: #666; font-size: 11pt; }
     .book-toc ol { list-style: none; padding: 0; margin: 0; }
-    .book-toc li { display: flex; align-items: baseline; gap: 3mm; padding: 1.3mm 0; font-size: 11.5pt; }
+    .book-toc li { display: flex; align-items: baseline; gap: 3mm; line-height: ${rowHeight}mm; margin: 0; font-size: 11.5pt; }
     .book-toc li b { width: 8mm; color: #b4436c; flex: none; }
     .book-toc .t { flex: none; max-width: 120mm; }
     .book-toc .t em { margin-left: 3mm; color: #888; font-style: normal; font-size: 9.5pt; }

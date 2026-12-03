@@ -64,6 +64,11 @@
     "pages": 3,
     "pdf": "/pdf/crochet-lotus-flower.pdf"
   },
+  "crochet-mesh-bow": {
+    "title": "Crochet Mesh Bow",
+    "pages": 3,
+    "pdf": "/pdf/crochet-mesh-bow.pdf"
+  },
   "crochet-mini-bear": {
     "title": "Crochet Mini Bear",
     "pages": 4,
@@ -131,7 +136,7 @@
   },
   "book": {
     "title": "Free Crochet Pattern Book",
-    "pages": 83,
+    "pages": 86,
     "pdf": null,
     "items": [
       "mini-sunflower",
@@ -147,6 +152,7 @@
       "crochet-jellyfish-keychain",
       "crochet-layered-flower-clip",
       "crochet-lotus-flower",
+      "crochet-mesh-bow",
       "crochet-mini-bear",
       "crochet-peacock-feather",
       "crochet-penguin-keychain",
@@ -228,69 +234,74 @@
         "page": 38
       },
       {
+        "key": "crochet-mesh-bow",
+        "title": "Crochet Mesh Bow",
+        "page": 41
+      },
+      {
         "key": "crochet-mini-bear",
         "title": "Crochet Mini Bear",
-        "page": 41
+        "page": 44
       },
       {
         "key": "crochet-peacock-feather",
         "title": "Crochet Peacock Feather (Morpankh)",
-        "page": 45
+        "page": 48
       },
       {
         "key": "crochet-penguin-keychain",
         "title": "Crochet Penguin Keychain",
-        "page": 47
+        "page": 50
       },
       {
         "key": "crochet-puff-flower",
         "title": "Crochet Puff Stitch Flower",
-        "page": 52
+        "page": 55
       },
       {
         "key": "crochet-rose-anklet",
         "title": "Crochet Rose Anklet (Payal)",
-        "page": 54
+        "page": 57
       },
       {
         "key": "crochet-sakura-flower",
         "title": "Crochet Sakura Flower",
-        "page": 57
+        "page": 60
       },
       {
         "key": "crochet-spider-web",
         "title": "Crochet Hanging Spider-Man and Spider Web",
-        "page": 59
+        "page": 62
       },
       {
         "key": "crochet-sun-catcher",
         "title": "Crochet Sun Catcher",
-        "page": 64
+        "page": 67
       },
       {
         "key": "crochet-swiss-roll-cake",
         "title": "Crochet Swiss Roll",
-        "page": 67
+        "page": 70
       },
       {
         "key": "crochet-tomato-keychain",
         "title": "Crochet Tomato Keychain",
-        "page": 70
+        "page": 73
       },
       {
         "key": "little-amigurumi-ball",
         "title": "Little Amigurumi Ball",
-        "page": 74
+        "page": 77
       },
       {
         "key": "mini-flower-keychain",
         "title": "Mini Flower Keychain",
-        "page": 78
+        "page": 81
       },
       {
         "key": "simple-round-coaster",
         "title": "Simple Round Coaster",
-        "page": 81
+        "page": 84
       }
     ]
   }

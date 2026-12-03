@@ -1,0 +1,125 @@
+{
+  "draft": false,
+  "subtitle": "Free Crochet Pattern",
+  "tagline": "Free crochet pattern | Leftover yarn | Printable",
+  "date": "2026-12-03",
+  "level": "Beginner",
+  "category": "Charm",
+  "hook": "3 mm",
+  "terms": "US",
+  "slug": "crochet-mesh-bow",
+  "title": "Crochet Mesh Bow",
+  "name": "Mesh Bow",
+  "seoTitle": "Crochet Mesh Bow Pattern – Free PDF, Easy for Beginners",
+  "description": "Free crochet mesh bow pattern: one long strip with only 3 easy rows, folded into a bow and tied. Lovely as a bag charm or hair bow. Free printable PDF.",
+  "lead": "A soft, airy bow made from one long mesh strip. Crochet three rows, add an edge in a second colour, then fold it into a bow and tie the middle.",
+  "theme": {
+    "accent": "#23858f",
+    "dark": "#123e45",
+    "cream": "#eaf7f8"
+  },
+  "yarn": "Two colours of yarn",
+  "materialsTable": [
+    {
+      "item": "Yarn",
+      "details": "Any two colours: one for the bow and one for the edge"
+    },
+    {
+      "item": "My colours",
+      "details": "I am using turquoise for the bow and white for the edge"
+    },
+    {
+      "item": "Hook",
+      "details": "3 mm crochet hook"
+    },
+    {
+      "item": "Tools",
+      "details": "Yarn needle, scissors"
+    },
+    {
+      "item": "Optional",
+      "details": "A pearl bead strap to hang it"
+    }
+  ],
+  "abbreviations": [
+    "ch",
+    "dc",
+    "sc",
+    "sl st",
+    "st"
+  ],
+  "notes": [
+    "Mesh means dc with a ch 1 space between them, so the rows have little windows."
+  ],
+  "sections": [
+    {
+      "title": "Part 1: Mesh strip",
+      "rounds": [
+        {
+          "r": "Start",
+          "text": "ch 63",
+          "count": "63 ch"
+        },
+        {
+          "r": "Row 1",
+          "text": "Skip 2 ch, dc in the 3rd ch from the hook. (ch 1, skip 1 ch, dc in next ch) to the end.",
+          "count": "31 dc"
+        },
+        {
+          "r": "Row 2",
+          "text": "ch 4 (counts as dc and ch 1), turn. Skip the first dc and the ch, dc in next dc. (ch 1, skip the ch, dc in next dc) to the end.",
+          "count": "31 dc"
+        },
+        {
+          "r": "Row 3",
+          "text": "Same as Row 2. Make the last dc in the 3rd ch of the ch 4. Then ch 1 and fasten off.",
+          "count": "31 dc"
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Edge",
+      "note": "Use the second colour.",
+      "rounds": [
+        {
+          "r": "Edge",
+          "text": "Attach the yarn at a corner. sc evenly around all four sides, with 3 sc in each corner. sl st in the first sc and fasten off.",
+          "count": ""
+        }
+      ]
+    }
+  ],
+  "finishing": [
+    "Weave in the ends.",
+    "Lay the strip flat. Fold both ends in and cross them over the middle, so you get a loop on each side and two tails hanging down.",
+    "Pinch the middle and wrap yarn tightly around it a few times. Tie it at the back.",
+    "If you like, add a pearl bead strap at the top to hang it."
+  ],
+  "related": [
+    {
+      "title": "Butterfly Charm",
+      "url": "/free-patterns/crochet-butterfly-charm/"
+    },
+    {
+      "title": "Double Crochet (dc)",
+      "url": "/stitches/double-crochet/"
+    },
+    {
+      "title": "Chain (ch)",
+      "url": "/stitches/chain/"
+    },
+    {
+      "title": "Keychain Patterns",
+      "url": "/crochet-keychain-patterns/"
+    }
+  ],
+  "image": {
+    "type": "photo",
+    "src": "/images/patterns/crochet-mesh-bow.webp",
+    "alt": "Crochet mesh bow in turquoise with a white edge, hanging from a pearl bead strap over an open hand",
+    "width": 720,
+    "height": 900,
+    "art": "flower",
+    "card": "/images/patterns/crochet-mesh-bow-card.webp"
+  }
+}
