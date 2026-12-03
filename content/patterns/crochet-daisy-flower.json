@@ -1,0 +1,171 @@
+{
+  "draft": false,
+  "subtitle": "Free Crochet Pattern",
+  "tagline": "Free crochet pattern | Leftover yarn | Printable",
+  "date": "2026-12-03",
+  "level": "Beginner",
+  "category": "Flower",
+  "hook": "3 mm",
+  "terms": "US",
+  "slug": "crochet-daisy-flower",
+  "title": "Crochet Daisy Flower",
+  "name": "Daisy Flower",
+  "seoTitle": "Crochet Daisy Flower Pattern – Free PDF, Easy & Quick",
+  "description": "Free crochet daisy flower pattern: a soft padded yellow centre and 12 white petals. Easy steps for beginners with stitch counts. Free printable PDF.",
+  "lead": "A small daisy with 12 white petals and a soft, padded centre. The yellow front and green back are joined by the petals, so there is no sewing.",
+  "theme": {
+    "accent": "#b97a00",
+    "dark": "#4a3508",
+    "cream": "#fff8e1"
+  },
+  "yarn": "Yellow, green and white yarn",
+  "materialsTable": [
+    {
+      "item": "Yarn",
+      "details": "Small amounts of yellow, green and white"
+    },
+    {
+      "item": "Hook",
+      "details": "3 mm crochet hook"
+    },
+    {
+      "item": "Stuffing",
+      "details": "A little cotton or toy stuffing"
+    },
+    {
+      "item": "Tools",
+      "details": "Yarn needle, scissors"
+    }
+  ],
+  "abbreviations": [
+    "mr",
+    "sc",
+    "inc",
+    "ch",
+    "dc",
+    "sl st",
+    "st"
+  ],
+  "sections": [
+    {
+      "title": "Part 1: Yellow centre",
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "6 sc in mr",
+          "count": "6",
+          "chart": {
+            "type": "ring",
+            "sym": "sc",
+            "count": 6
+          }
+        },
+        {
+          "r": "R2",
+          "text": "inc x6. Fasten off.",
+          "count": "12",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Green back",
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "6 sc in mr",
+          "count": "6"
+        },
+        {
+          "r": "R2",
+          "text": "inc x6. Fasten off.",
+          "count": "12"
+        }
+      ]
+    },
+    {
+      "title": "Part 3: White petals",
+      "intro": [
+        "**Join:** Put the yellow and green circles together, back sides facing each other, yellow on top. Insert your hook through one stitch of both circles and attach white with a sl st."
+      ],
+      "stepsTitle": "One petal:",
+      "steps": [
+        "ch 2",
+        "2 dc in the same st",
+        "ch 2",
+        "sl st in the next st"
+      ],
+      "after": [
+        "Work through both circles every time. The next petal starts in the stitch where you made the sl st.",
+        "Make 11 petals this way.",
+        "**Stuff:** Before the last petal, push a little cotton between the two circles to make the centre soft and puffy.",
+        "**Last petal:** Make the 12th petal the same way and end with a sl st in the first st. Fasten off."
+      ],
+      "short": "Short version: (ch 2, 2 dc in same st, ch 2, sl st in next st) x12.",
+      "rounds": [
+        {
+          "r": "Petals",
+          "text": "(ch 2, 2 dc in same st, ch 2, sl st in next st) x12",
+          "count": "12 petals",
+          "hidden": true
+        }
+      ]
+    }
+  ],
+  "tracker": [
+    {
+      "text": "Yellow centre, R1: 6 sc in mr",
+      "stitches": "6 sts"
+    },
+    {
+      "text": "Yellow centre, R2: inc x6. Fasten off.",
+      "stitches": "12 sts"
+    },
+    {
+      "text": "Green back, R1: 6 sc in mr",
+      "stitches": "6 sts"
+    },
+    {
+      "text": "Green back, R2: inc x6. Fasten off.",
+      "stitches": "12 sts"
+    },
+    {
+      "text": "Join both circles with white, then make 11 petals: (ch 2, 2 dc in same st, ch 2, sl st in next st)",
+      "stitches": "11 petals"
+    },
+    {
+      "text": "Stuff the centre with a little cotton, then make the last petal the same way. Fasten off.",
+      "stitches": "12 petals"
+    }
+  ],
+  "finishing": [
+    "Weave in the ends."
+  ],
+  "chartNote": "The chart shows the centre circle. Make one in yellow and one in green.",
+  "related": [
+    {
+      "title": "Mini Sunflower",
+      "url": "/free-patterns/mini-sunflower/"
+    },
+    {
+      "title": "Magic Ring",
+      "url": "/stitches/magic-ring/"
+    },
+    {
+      "title": "Double Crochet (dc)",
+      "url": "/stitches/double-crochet/"
+    },
+    {
+      "title": "Increase (inc)",
+      "url": "/stitches/increase/"
+    }
+  ],
+  "image": {
+    "type": "none",
+    "art": "flower"
+  }
+}
