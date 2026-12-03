@@ -1,0 +1,194 @@
+{
+  "draft": false,
+  "subtitle": "Free Crochet Pattern",
+  "tagline": "Free crochet pattern | Leftover yarn | Printable",
+  "date": "2026-12-03",
+  "level": "Easy",
+  "category": "Flower",
+  "hook": "3 mm",
+  "terms": "US",
+  "slug": "crochet-pink-flower",
+  "title": "Crochet Pink Flower",
+  "name": "Pink Flower",
+  "seoTitle": "Crochet Pink Flower Pattern – Easy Petals, Free PDF",
+  "description": "Free crochet pink flower pattern: a green centre and pointed pink petals with a tiny picot tip. Easy steps with stitch counts. Free printable PDF.",
+  "lead": "A pink flower with a green centre and pointed petals. The petals join the front and back circles, so there is no sewing.",
+  "theme": {
+    "accent": "#cf4480",
+    "dark": "#4d1730",
+    "cream": "#fdeff5"
+  },
+  "yarn": "Green, brown and pink yarn",
+  "materialsTable": [
+    {
+      "item": "Yarn",
+      "details": "Small amounts of green (front), brown (back) and pink (petals)"
+    },
+    {
+      "item": "Hook",
+      "details": "3 mm crochet hook"
+    },
+    {
+      "item": "Tools",
+      "details": "Yarn needle, scissors"
+    }
+  ],
+  "abbreviations": [
+    "mr",
+    "sc",
+    "inc",
+    "ch",
+    "dc",
+    "tr",
+    "sl st",
+    "st"
+  ],
+  "notes": [
+    "Picot: ch 1, then sl st into the top of the tr you just made. It makes the pointed petal tip."
+  ],
+  "sections": [
+    {
+      "title": "Part 1: Green front",
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "6 sc in mr",
+          "count": "6",
+          "chart": {
+            "type": "ring",
+            "sym": "sc",
+            "count": 6
+          }
+        },
+        {
+          "r": "R2",
+          "text": "inc x6. Fasten off.",
+          "count": "12",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Brown back",
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "6 sc in mr",
+          "count": "6"
+        },
+        {
+          "r": "R2",
+          "text": "inc x6. Fasten off.",
+          "count": "12"
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Pink petals",
+      "intro": [
+        "**Join:** Put both circles together, back sides facing each other, green on top. Insert your hook through one stitch of both circles and attach pink with a sl st."
+      ],
+      "stepsTitle": "One petal:",
+      "steps": [
+        "ch 3",
+        "dc in the same st",
+        "tr in the same st",
+        "ch 1, sl st into the top of the tr (picot)",
+        "tr in the next st",
+        "dc in the same st as that tr",
+        "ch 3",
+        "sl st in the next st"
+      ],
+      "after": [
+        "Work through both circles every time. The next petal starts in the stitch where you made the sl st.",
+        "Repeat until you have 6 petals. End the last one with a sl st in the first st. Fasten off."
+      ],
+      "short": "Short version: (ch 3, (dc, tr, picot) in same st, (tr, dc) in next st, ch 3, sl st in next st) x6.",
+      "rounds": [
+        {
+          "r": "Petals",
+          "text": "(ch 3, (dc, tr, picot) in same st, (tr, dc) in next st, ch 3, sl st in next st) x6",
+          "count": "6 petals",
+          "hidden": true
+        }
+      ]
+    }
+  ],
+  "tracker": [
+    {
+      "text": "Green front, R1: 6 sc in mr",
+      "stitches": "6 sts"
+    },
+    {
+      "text": "Green front, R2: inc x6. Fasten off.",
+      "stitches": "12 sts"
+    },
+    {
+      "text": "Brown back, R1: 6 sc in mr",
+      "stitches": "6 sts"
+    },
+    {
+      "text": "Brown back, R2: inc x6. Fasten off.",
+      "stitches": "12 sts"
+    },
+    {
+      "text": "Petal 1 (join both circles with pink first): ch 3, (dc, tr, picot) in same st, (tr, dc) in next st, ch 3, sl st in next st",
+      "stitches": "1 petal"
+    },
+    {
+      "text": "Petal 2: ch 3, (dc, tr, picot) in same st, (tr, dc) in next st, ch 3, sl st in next st",
+      "stitches": "2 petals"
+    },
+    {
+      "text": "Petal 3: ch 3, (dc, tr, picot) in same st, (tr, dc) in next st, ch 3, sl st in next st",
+      "stitches": "3 petals"
+    },
+    {
+      "text": "Petal 4: ch 3, (dc, tr, picot) in same st, (tr, dc) in next st, ch 3, sl st in next st",
+      "stitches": "4 petals"
+    },
+    {
+      "text": "Petal 5: ch 3, (dc, tr, picot) in same st, (tr, dc) in next st, ch 3, sl st in next st",
+      "stitches": "5 petals"
+    },
+    {
+      "text": "Petal 6: ch 3, (dc, tr, picot) in same st, (tr, dc) in next st, ch 3, sl st in next st",
+      "stitches": "6 petals"
+    }
+  ],
+  "finishing": [
+    "Weave in the ends."
+  ],
+  "chartNote": "The chart shows the centre circle. Make one in green and one in brown.",
+  "related": [
+    {
+      "title": "Daisy Flower",
+      "url": "/free-patterns/crochet-daisy-flower/"
+    },
+    {
+      "title": "Mini Sunflower",
+      "url": "/free-patterns/mini-sunflower/"
+    },
+    {
+      "title": "Treble Crochet (tr)",
+      "url": "/stitches/treble-crochet/"
+    },
+    {
+      "title": "Magic Ring",
+      "url": "/stitches/magic-ring/"
+    }
+  ],
+  "image": {
+    "type": "photo",
+    "src": "/images/patterns/crochet-pink-flower.webp",
+    "alt": "Crochet pink flower with a green centre and pointed petals, lying on an open hand",
+    "width": 720,
+    "height": 900,
+    "art": "flower",
+    "card": "/images/patterns/crochet-pink-flower-card.webp"
+  }
+}
