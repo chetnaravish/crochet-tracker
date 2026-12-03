@@ -1,0 +1,169 @@
+{
+  "draft": false,
+  "subtitle": "Free Crochet Pattern",
+  "tagline": "Free crochet pattern | Leftover yarn | Printable",
+  "date": "2026-12-03",
+  "level": "Beginner",
+  "category": "Keychain",
+  "hook": "3 mm",
+  "terms": "US",
+  "slug": "crochet-sun-hat-keychain",
+  "title": "Crochet Sun Hat Keychain",
+  "name": "Sun Hat Keychain",
+  "seoTitle": "Crochet Hat Keychain Pattern – Mini Sun Hat, Free PDF",
+  "description": "Free crochet hat keychain pattern: a mini sun hat with a wide brim, a coloured edge and a yarn ribbon. Only 7 easy rounds. Free printable PDF.",
+  "lead": "A tiny sun hat with a round crown, a wide brim and a ribbon tied around it. Only seven short rounds, so it is quick to make.",
+  "theme": {
+    "accent": "#9a5fa8",
+    "dark": "#42264a",
+    "cream": "#f8f0fa"
+  },
+  "yarn": "Three colours of yarn",
+  "materialsTable": [
+    {
+      "item": "Yarn",
+      "details": "Any three colours: hat, edge and ribbon"
+    },
+    {
+      "item": "My colours",
+      "details": "I am using yellow for the hat, light purple for the edge and white for the ribbon"
+    },
+    {
+      "item": "Hook",
+      "details": "3 mm crochet hook"
+    },
+    {
+      "item": "Tools",
+      "details": "Keyring, yarn needle, scissors, stitch marker"
+    }
+  ],
+  "abbreviations": [
+    "mr",
+    "ch",
+    "dc",
+    "sc",
+    "inc",
+    "sl st",
+    "st"
+  ],
+  "notes": [
+    "The chains at the start of a round do not count as a stitch."
+  ],
+  "sections": [
+    {
+      "title": "Crown",
+      "note": "Use the hat colour.",
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "Magic ring, ch 3, 18 dc in the ring, sl st in the first dc.",
+          "count": "18",
+          "chart": {
+            "type": "ring",
+            "sym": "dc",
+            "count": 18
+          }
+        },
+        {
+          "r": "R2",
+          "text": "ch 1, sc in each st around. Do not join.",
+          "count": "18",
+          "chart": {
+            "type": "even",
+            "sym": "sc",
+            "count": 18
+          }
+        },
+        {
+          "r": "R3",
+          "text": "sc in each st around",
+          "count": "18",
+          "chart": {
+            "type": "even",
+            "sym": "sc",
+            "count": 18
+          }
+        },
+        {
+          "r": "R4",
+          "text": "sc in each st around",
+          "count": "18",
+          "chart": {
+            "type": "even",
+            "sym": "sc",
+            "count": 18
+          }
+        },
+        {
+          "r": "R5",
+          "text": "sc in each st around",
+          "count": "18",
+          "chart": {
+            "type": "even",
+            "sym": "sc",
+            "count": 18
+          }
+        }
+      ]
+    },
+    {
+      "title": "Brim",
+      "rounds": [
+        {
+          "r": "R6",
+          "text": "ch 4, 2 dc in each st around, sl st in the first dc. Fasten off.",
+          "count": "36",
+          "chart": {
+            "type": "inc",
+            "sym": "dc",
+            "count": 36
+          }
+        }
+      ]
+    },
+    {
+      "title": "Edge",
+      "note": "Change to the edge colour.",
+      "rounds": [
+        {
+          "r": "R7",
+          "text": "(ch 1, sl st in next st) around. Fasten off.",
+          "count": "36"
+        }
+      ]
+    }
+  ],
+  "finishing": [
+    "Weave in the ends.",
+    "For the ribbon, wrap a few strands of yarn around the crown, tie them at the side and let the ends hang.",
+    "Attach the keyring to the edge of the brim."
+  ],
+  "chartNote": "Rounds 1 to 6 from the middle out.",
+  "related": [
+    {
+      "title": "Jellyfish Keychain",
+      "url": "/free-patterns/crochet-jellyfish-keychain/"
+    },
+    {
+      "title": "Keychain Patterns",
+      "url": "/crochet-keychain-patterns/"
+    },
+    {
+      "title": "Double Crochet (dc)",
+      "url": "/stitches/double-crochet/"
+    },
+    {
+      "title": "Magic Ring",
+      "url": "/stitches/magic-ring/"
+    }
+  ],
+  "image": {
+    "type": "photo",
+    "src": "/images/patterns/crochet-sun-hat-keychain.webp",
+    "alt": "Crochet mini sun hat keychain in yellow with a light purple edge and a white yarn ribbon tied around the crown",
+    "width": 720,
+    "height": 720,
+    "art": "coaster",
+    "card": "/images/patterns/crochet-sun-hat-keychain-card.webp"
+  }
+}
