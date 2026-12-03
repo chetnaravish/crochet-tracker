@@ -97,7 +97,12 @@
     }
   ],
   "image": {
-    "type": "none",
-    "art": "flower"
+    "type": "photo",
+    "src": "/images/patterns/crochet-peacock-feather.webp",
+    "alt": "Two crochet peacock feathers (morpankh) side by side: dark blue centre, light blue and yellow rings, and a dark green picot edge",
+    "width": 720,
+    "height": 900,
+    "art": "flower",
+    "card": "/images/patterns/crochet-peacock-feather-card.webp"
   }
 }

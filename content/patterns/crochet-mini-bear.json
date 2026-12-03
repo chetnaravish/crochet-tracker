@@ -183,7 +183,12 @@
     }
   ],
   "image": {
-    "type": "none",
-    "art": "ball"
+    "type": "photo",
+    "src": "/images/patterns/crochet-mini-bear.webp",
+    "alt": "Crochet mini bear keychain: a small light brown amigurumi bear with round ears and a pink heart on its tummy, hanging from a pearl bead strap over an open hand",
+    "width": 720,
+    "height": 900,
+    "art": "ball",
+    "card": "/images/patterns/crochet-mini-bear-card.webp"
   }
 }

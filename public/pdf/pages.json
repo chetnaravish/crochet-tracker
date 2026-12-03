@@ -80,8 +80,8 @@
     "pdf": "/pdf/crochet-sakura-flower.pdf"
   },
   "crochet-spider-web": {
-    "title": "Crochet Spider Web",
-    "pages": 2,
+    "title": "Crochet Hanging Spider-Man and Spider Web",
+    "pages": 5,
     "pdf": "/pdf/crochet-spider-web.pdf"
   },
   "crochet-sun-catcher": {
@@ -116,7 +116,7 @@
   },
   "book": {
     "title": "Free Crochet Pattern Book",
-    "pages": 70,
+    "pages": 73,
     "pdf": null,
     "items": [
       "mini-sunflower",
@@ -226,38 +226,38 @@
       },
       {
         "key": "crochet-spider-web",
-        "title": "Crochet Spider Web",
+        "title": "Crochet Hanging Spider-Man and Spider Web",
         "page": 49
       },
       {
         "key": "crochet-sun-catcher",
         "title": "Crochet Sun Catcher",
-        "page": 51
+        "page": 54
       },
       {
         "key": "crochet-swiss-roll-cake",
         "title": "Crochet Swiss Roll",
-        "page": 54
+        "page": 57
       },
       {
         "key": "crochet-tomato-keychain",
         "title": "Crochet Tomato Keychain",
-        "page": 57
+        "page": 60
       },
       {
         "key": "little-amigurumi-ball",
         "title": "Little Amigurumi Ball",
-        "page": 61
+        "page": 64
       },
       {
         "key": "mini-flower-keychain",
         "title": "Mini Flower Keychain",
-        "page": 65
+        "page": 68
       },
       {
         "key": "simple-round-coaster",
         "title": "Simple Round Coaster",
-        "page": 68
+        "page": 71
       }
     ]
   }

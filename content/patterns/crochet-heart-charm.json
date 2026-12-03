@@ -18,11 +18,15 @@
     "dark": "#4a1a15",
     "cream": "#fdf0ee"
   },
-  "yarn": "Cotton yarn in red or pink and white",
+  "yarn": "Cotton yarn in any colour and white",
   "materialsTable": [
     {
       "item": "Yarn",
-      "details": "Cotton yarn in red or pink (heart and border) and white (base)"
+      "details": "Cotton yarn in any colour for the heart and border, and white for the base"
+    },
+    {
+      "item": "My colours",
+      "details": "I am using turquoise for the heart and border and white for the base"
     },
     {
       "item": "Hook",

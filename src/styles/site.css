@@ -2096,3 +2096,10 @@ ol.howto li strong { display: block; margin-bottom: 4px; font-family: var(--font
   .pcard-meta { font-size: 0.75rem; margin-top: 2px; }
 }
 .pp-photo svg.pp-soon { width: 70%; margin: 0 auto; aspect-ratio: 4 / 5; border-radius: var(--radius); }
+
+/* Six nav links: between phone and desktop there is no room for the extra button (Tracker is in the nav). */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .site-header .header-actions .header-cta { display: none; }
+  .site-header .site-nav a { padding-inline: 9px; }
+  .logo svg { flex: none; }
+}

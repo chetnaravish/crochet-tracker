@@ -1,52 +1,198 @@
 {
   "draft": false,
-  "subtitle": "Halloween Crochet Pattern",
+  "subtitle": "Amigurumi + Halloween Crochet Pattern",
   "tagline": "Free crochet pattern | Leftover yarn | Printable",
   "date": "2026-11-04",
-  "level": "Beginner",
-  "category": "Decoration",
+  "level": "Easy",
+  "category": "Amigurumi",
   "hook": "3 mm",
   "terms": "US",
   "slug": "crochet-spider-web",
-  "title": "Crochet Spider Web",
-  "name": "Spider Web",
-  "seoTitle": "Crochet Spider Web Pattern – Easy Halloween Decor, Free PDF",
-  "description": "Free crochet spider web pattern for Halloween: dc spokes, growing chain spaces and a picot edge. A quick, easy hanging decoration. Free printable PDF.",
-  "lead": "A quick Halloween spider web. Each round adds longer chains between the spokes, and the last round gives every spoke a little picot. A long string lets you hang it.",
+  "title": "Crochet Hanging Spider-Man and Spider Web",
+  "name": "Hanging Spider-Man",
+  "seoTitle": "Crochet Spider-Man & Spider Web Pattern – Free PDF",
+  "description": "Free crochet Spider-Man pattern: a small red and blue amigurumi that hangs from a crochet spider web. Easy rounds, step by step. Free printable PDF.",
+  "lead": "A little red and blue Spider-Man that hangs from a crochet spider web. The head and body are one piece, the arms and legs are small tubes, and the web is quick chain spaces and dc spokes.",
   "theme": {
     "accent": "#7d5fbf",
     "dark": "#2e2347",
     "cream": "#f3eefb"
   },
-  "yarn": "White or black cotton yarn",
+  "yarn": "Cotton yarn in red, blue, white and black",
   "materialsTable": [
     {
       "item": "Yarn",
-      "details": "White or black cotton yarn"
+      "details": "Cotton yarn in red, blue, white and black (Spider-Man), and white or black (web)"
     },
     {
       "item": "Hook",
       "details": "3 mm crochet hook"
     },
     {
+      "item": "Stuffing",
+      "details": "Toy stuffing"
+    },
+    {
       "item": "Tools",
-      "details": "Yarn needle, scissors"
+      "details": "Yarn needle, scissors, stitch marker"
     }
   ],
   "abbreviations": [
     "mr",
     "sc",
+    "inc",
+    "dec",
+    "hdc",
     "ch",
     "dc",
     "sl st",
     "st"
   ],
-  "notes": [
-    "The beginning chains count as the first dc and its chain space. Join each round with a sl st in the 3rd ch."
-  ],
   "sections": [
     {
-      "title": "Web",
+      "title": "Part 1: Head and body",
+      "colourName": "red, then blue",
+      "note": "Work in a spiral (no sl st, no ch 1). Put a stitch marker in the first stitch of each round.",
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "With red: 6 sc in a magic ring.",
+          "count": "6"
+        },
+        {
+          "r": "R2",
+          "text": "inc x6",
+          "count": "12"
+        },
+        {
+          "r": "R3",
+          "text": "(sc, inc) x6",
+          "count": "18"
+        },
+        {
+          "r": "R4",
+          "text": "(2 sc, inc) x6",
+          "count": "24"
+        },
+        {
+          "r": "R5",
+          "text": "(3 sc, inc) x6",
+          "count": "30"
+        },
+        {
+          "r": "R6–R9",
+          "text": "sc around (4 rounds)",
+          "count": "30"
+        },
+        {
+          "r": "R10",
+          "text": "(3 sc, dec) x6",
+          "count": "24"
+        },
+        {
+          "r": "R11",
+          "text": "(2 sc, dec) x6",
+          "count": "18"
+        },
+        {
+          "r": "R12",
+          "text": "(sc, dec) x6. Stuff the head firmly.",
+          "count": "12"
+        },
+        {
+          "r": "R13",
+          "text": "(sc, inc) x6. The body starts here.",
+          "count": "18"
+        },
+        {
+          "r": "R14",
+          "text": "(2 sc, inc) x6",
+          "count": "24"
+        },
+        {
+          "r": "R15–R17",
+          "text": "sc around (3 rounds)",
+          "count": "24"
+        },
+        {
+          "r": "R18–R20",
+          "text": "Change to blue. sc around (3 rounds)",
+          "count": "24"
+        },
+        {
+          "r": "R21",
+          "text": "(2 sc, dec) x6",
+          "count": "18"
+        },
+        {
+          "r": "R22",
+          "text": "(sc, dec) x6. Stuff the body.",
+          "count": "12"
+        },
+        {
+          "r": "R23",
+          "text": "dec x6. Cut the yarn, leave a tail and sew the hole closed.",
+          "count": "6"
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Arms and legs",
+      "colourName": "red, then blue",
+      "make": 4,
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "With red: 6 sc in a magic ring.",
+          "count": "6"
+        },
+        {
+          "r": "R2–R5",
+          "text": "sc around (4 rounds)",
+          "count": "6"
+        },
+        {
+          "r": "R6–R8",
+          "text": "Change to blue. sc around (3 rounds). Cut the yarn, leave a long tail for sewing.",
+          "count": "6"
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Eyes",
+      "colourName": "white, then black",
+      "make": 2,
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "With white: 5 hdc in a magic ring, ch 1.",
+          "count": "5"
+        },
+        {
+          "r": "R2",
+          "text": "sc in each of the next 2 st, 2 hdc in each of the next 2 st, sl st in the last st.",
+          "count": "6 + sl st"
+        },
+        {
+          "r": "R3",
+          "text": "Change to black. sc in each st around, sl st to join. Cut the yarn, leave a tail for sewing.",
+          "count": ""
+        }
+      ]
+    },
+    {
+      "title": "Part 4: Hanging string",
+      "colourName": "white",
+      "rounds": [
+        {
+          "r": "String",
+          "text": "ch 102. Cut the yarn.",
+          "count": ""
+        }
+      ]
+    },
+    {
+      "title": "Part 5: Spider web",
       "rounds": [
         {
           "r": "R1",
@@ -73,10 +219,11 @@
           "text": "ch 3, (ch 3, skip 1 ch, sl st) for a picot, ch 7, then (dc in next dc, picot, ch 7) x5. sl st to join and fasten off.",
           "count": "6 picots"
         }
-      ]
+      ],
+      "note": "The beginning chains count as the first dc and its chain space. Join each round with a sl st in the 3rd ch."
     },
     {
-      "title": "String",
+      "title": "Part 6: Web string",
       "rounds": [
         {
           "r": "String",
@@ -87,8 +234,11 @@
     }
   ],
   "finishing": [
-    "Tie the string to the top of the web.",
-    "Weave in the ends."
+    "Sew the 2 eyes on the red part of the face, angled a little like a mask.",
+    "With black yarn and the yarn needle, stitch lines from the eyes over the head to make the web lines on the face.",
+    "Sew 2 arms to the sides of the body, just under the neck, and 2 legs to the bottom.",
+    "Tie one end of the 102-chain string between the legs, so Spider-Man hangs upside down, and tie the other end to the web.",
+    "Tie the web string to the top of the web and weave in all the ends."
   ],
   "related": [
     {
@@ -96,12 +246,20 @@
       "url": "/stitches/magic-ring/"
     },
     {
-      "title": "Double Crochet (dc)",
-      "url": "/stitches/double-crochet/"
+      "title": "Single Crochet (sc)",
+      "url": "/stitches/single-crochet/"
     },
     {
-      "title": "Chain (ch)",
-      "url": "/stitches/chain/"
+      "title": "Increase (inc)",
+      "url": "/stitches/increase/"
+    },
+    {
+      "title": "Decrease (dec)",
+      "url": "/stitches/decrease/"
+    },
+    {
+      "title": "Double Crochet (dc)",
+      "url": "/stitches/double-crochet/"
     }
   ],
   "image": {
