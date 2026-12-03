@@ -1,0 +1,286 @@
+{
+  "draft": false,
+  "subtitle": "Amigurumi Keychain Pattern",
+  "tagline": "Free crochet pattern | Leftover yarn | Printable",
+  "date": "2026-12-03",
+  "level": "Easy",
+  "category": "Keychain",
+  "hook": "3 mm",
+  "terms": "US",
+  "slug": "crochet-jellyfish-keychain",
+  "title": "Crochet Jellyfish Keychain",
+  "name": "Jellyfish Keychain",
+  "seoTitle": "Crochet Jellyfish Keychain Pattern – Free PDF, Easy",
+  "description": "Free crochet jellyfish keychain pattern: a small stuffed body, a bobble frill and long two-colour tentacles. Stitch counts for every round. Free PDF.",
+  "lead": "A little stuffed jellyfish with a bobble frill and long tentacles in two colours. The body is simple single crochet rounds.",
+  "theme": {
+    "accent": "#128a8f",
+    "dark": "#0d3b40",
+    "cream": "#e9f8f8"
+  },
+  "yarn": "Two colours of yarn",
+  "materialsTable": [
+    {
+      "item": "Yarn",
+      "details": "Any two colours: a main colour and a second colour"
+    },
+    {
+      "item": "My colours",
+      "details": "I am using white (main colour) and turquoise (second colour)"
+    },
+    {
+      "item": "Hook",
+      "details": "3 mm crochet hook"
+    },
+    {
+      "item": "Stuffing",
+      "details": "Toy stuffing or cotton"
+    },
+    {
+      "item": "Tools",
+      "details": "Keyring, yarn needle, scissors, stitch marker"
+    }
+  ],
+  "abbreviations": [
+    "mr",
+    "sc",
+    "inc",
+    "dec",
+    "blo",
+    "flo",
+    "ch",
+    "dc",
+    "bob",
+    "sl st",
+    "st"
+  ],
+  "notes": [
+    "Bobble (bob) in this pattern: make unfinished dc in the same st until you have 5 loops on the hook, then yarn over and pull through all 5."
+  ],
+  "sections": [
+    {
+      "title": "Part 1: Body",
+      "note": "Start with the main colour.",
+      "rounds": [
+        {
+          "r": "R1",
+          "text": "6 sc in mr",
+          "count": "6",
+          "chart": {
+            "type": "ring",
+            "sym": "sc",
+            "count": 6
+          }
+        },
+        {
+          "r": "R2",
+          "text": "inc x6",
+          "count": "12",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 12
+          }
+        },
+        {
+          "r": "R3",
+          "text": "(sc, inc) x6",
+          "count": "18",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 18,
+            "every": 2
+          }
+        },
+        {
+          "r": "R4",
+          "text": "(2 sc, inc) x6",
+          "count": "24",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 24,
+            "every": 3
+          }
+        },
+        {
+          "r": "R5",
+          "text": "(3 sc, inc) x6",
+          "count": "30",
+          "chart": {
+            "type": "inc",
+            "sym": "sc",
+            "count": 30,
+            "every": 4
+          }
+        },
+        {
+          "r": "R6–R8",
+          "text": "sc in each st around",
+          "count": "30"
+        },
+        {
+          "r": "R9",
+          "text": "Change to the second colour. sc in each st around.",
+          "count": "30"
+        },
+        {
+          "r": "R10",
+          "text": "Change back to the main colour. sc in BLO of each st around.",
+          "count": "30"
+        },
+        {
+          "r": "R11",
+          "text": "(3 sc, dec) x6",
+          "count": "24"
+        },
+        {
+          "r": "R12",
+          "text": "dec x12. Stuff the body and fasten off.",
+          "count": "12"
+        }
+      ]
+    },
+    {
+      "title": "Part 2: Tentacles",
+      "note": "Make 3 or 4 the same, spaced around the bottom of the body.",
+      "intro": [
+        "**Join:** Make a slip knot. Insert your hook into the bottom of the body, about 3 rounds up from the opening, and pull the loop through."
+      ],
+      "stepsTitle": "One tentacle:",
+      "steps": [
+        "ch 36",
+        "sc in the 2nd ch from the hook and in each ch back to the body (35)",
+        "Change colour and sl st to the body",
+        "Turn, sc in each st to the tip (35). Fasten off."
+      ],
+      "rounds": [
+        {
+          "r": "Tentacles",
+          "text": "ch 36, sc in 2nd ch from hook and in each ch (35), change colour, sl st to the body, turn, sc in each st (35)",
+          "count": "35",
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "title": "Part 3: Frill",
+      "note": "Use the second colour.",
+      "intro": [
+        "**Join:** Work in the front loops left free by Round 10. Attach the yarn to one front loop and ch 1."
+      ],
+      "rounds": [
+        {
+          "r": "Frill",
+          "text": "(bob in next front loop, sl st in next front loop) x15. Fasten off.",
+          "count": "15 bobbles"
+        }
+      ]
+    }
+  ],
+  "tracker": [
+    {
+      "text": "Body, R1: 6 sc in mr",
+      "stitches": "6 sts"
+    },
+    {
+      "text": "Body, R2: inc x6",
+      "stitches": "12 sts"
+    },
+    {
+      "text": "Body, R3: (sc, inc) x6",
+      "stitches": "18 sts"
+    },
+    {
+      "text": "Body, R4: (2 sc, inc) x6",
+      "stitches": "24 sts"
+    },
+    {
+      "text": "Body, R5: (3 sc, inc) x6",
+      "stitches": "30 sts"
+    },
+    {
+      "text": "Body, R6: sc in each st around",
+      "stitches": "30 sts"
+    },
+    {
+      "text": "Body, R7: sc in each st around",
+      "stitches": "30 sts"
+    },
+    {
+      "text": "Body, R8: sc in each st around",
+      "stitches": "30 sts"
+    },
+    {
+      "text": "Body, R9: change to the second colour, sc in each st around",
+      "stitches": "30 sts"
+    },
+    {
+      "text": "Body, R10: change back to the main colour, sc in BLO of each st around",
+      "stitches": "30 sts"
+    },
+    {
+      "text": "Body, R11: (3 sc, dec) x6",
+      "stitches": "24 sts"
+    },
+    {
+      "text": "Body, R12: dec x12. Stuff and fasten off.",
+      "stitches": "12 sts"
+    },
+    {
+      "text": "Tentacle 1: ch 36, sc in 2nd ch from hook and in each ch (35), change colour, sl st to the body, turn, sc in each st (35)",
+      "stitches": "35 sts"
+    },
+    {
+      "text": "Tentacle 2: ch 36, sc in 2nd ch from hook and in each ch (35), change colour, sl st to the body, turn, sc in each st (35)",
+      "stitches": "35 sts"
+    },
+    {
+      "text": "Tentacle 3: ch 36, sc in 2nd ch from hook and in each ch (35), change colour, sl st to the body, turn, sc in each st (35)",
+      "stitches": "35 sts"
+    },
+    {
+      "text": "Tentacle 4 (optional): same as the others",
+      "stitches": "35 sts"
+    },
+    {
+      "text": "Frill, second colour: (bob in next front loop, sl st in next front loop) x15",
+      "stitches": "15 bobbles"
+    }
+  ],
+  "finishing": [
+    "Sew the opening at the bottom closed.",
+    "Attach the keyring to the top of the body.",
+    "Weave in the ends."
+  ],
+  "variations": "For a fuller jellyfish, add a few plain chains between the tentacles, like in the photo.",
+  "chartNote": "Rounds 1 to 5 of the body, from the middle out.",
+  "related": [
+    {
+      "title": "Penguin Keychain",
+      "url": "/free-patterns/crochet-penguin-keychain/"
+    },
+    {
+      "title": "Keychain Patterns",
+      "url": "/crochet-keychain-patterns/"
+    },
+    {
+      "title": "Bobble Stitch",
+      "url": "/stitches/bobble-stitch/"
+    },
+    {
+      "title": "Front and Back Loop",
+      "url": "/stitches/front-and-back-loop/"
+    }
+  ],
+  "image": {
+    "type": "photo",
+    "src": "/images/patterns/crochet-jellyfish-keychain.webp",
+    "alt": "Crochet jellyfish keychain: a white body with a turquoise bobble frill and long white and turquoise tentacles, hanging from a keyring",
+    "width": 720,
+    "height": 900,
+    "art": "ball",
+    "card": "/images/patterns/crochet-jellyfish-keychain-card.webp"
+  }
+}
