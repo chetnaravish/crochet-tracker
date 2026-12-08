@@ -121,7 +121,7 @@
   },
   "crochet-swiss-roll-cake": {
     "title": "Crochet Swiss Roll",
-    "pages": 3,
+    "pages": 4,
     "pdf": "/pdf/crochet-swiss-roll-cake.pdf"
   },
   "crochet-tomato-keychain": {
@@ -146,7 +146,7 @@
   },
   "book": {
     "title": "Free Crochet Pattern Book",
-    "pages": 92,
+    "pages": 93,
     "pdf": null,
     "items": [
       "mini-sunflower",
@@ -308,22 +308,22 @@
       {
         "key": "crochet-tomato-keychain",
         "title": "Crochet Tomato Keychain",
-        "page": 79
+        "page": 80
       },
       {
         "key": "little-amigurumi-ball",
         "title": "Little Amigurumi Ball",
-        "page": 83
+        "page": 84
       },
       {
         "key": "mini-flower-keychain",
         "title": "Mini Flower Keychain",
-        "page": 87
+        "page": 88
       },
       {
         "key": "simple-round-coaster",
         "title": "Simple Round Coaster",
-        "page": 90
+        "page": 91
       }
     ]
   }

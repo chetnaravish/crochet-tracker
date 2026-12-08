@@ -41,6 +41,25 @@ const ABBR = {
 const esc = (s) =>
   String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// International readers: a hook written in mm also shows its US and old UK names, and a
+// size in cm also shows inches. Only the page shows these; the JSON keeps "3 mm".
+const HOOK_NAMES = {
+  2: 'UK 14', 2.25: 'US B-1 · UK 13', 2.5: 'UK 12', 2.75: 'US C-2', 3: 'US C-2/D-3 · UK 11',
+  3.25: 'US D-3 · UK 10', 3.5: 'US E-4 · UK 9', 3.75: 'US F-5', 4: 'US G-6 · UK 8', 4.5: 'US 7 · UK 7',
+  5: 'US H-8 · UK 6', 5.5: 'US I-9 · UK 5', 6: 'US J-10 · UK 4', 6.5: 'US K-10½ · UK 3', 8: 'US L-11 · UK 0',
+};
+export function hookNames(hook) {
+  const m = String(hook || '').match(/^\s*(\d+(?:\.\d+)?)\s*mm\s*$/i);
+  return m ? HOOK_NAMES[Number(m[1])] || '' : '';
+}
+export function sizeInches(size) {
+  const m = String(size || '').match(/(\d+(?:\.\d+)?)\s*cm\b/i);
+  if (!m || /\d\s*(in|inch|inches)\b|"/.test(size)) return '';
+  const inches = Math.round((Number(m[1]) / 2.54) * 4) / 4; // nearest quarter inch
+  const whole = Math.floor(inches), frac = { 0: '', 0.25: '¼', 0.5: '½', 0.75: '¾' }[inches - whole];
+  return `${whole || ''}${frac || (whole ? '' : '0')} in`;
+}
+
 export function loadPatterns(dir = CONTENT_DIR) {
   if (!fs.existsSync(dir)) return [];
   return fs
@@ -254,9 +273,9 @@ export function renderPattern(p) {
               ${isPhoto || soon ? '' : '<figcaption class="no-print"><span class="badge">Illustration</span> Real photo coming soon</figcaption>'}
             </figure>
             <dl class="pp-bar">
-              ${[['Skill level', p.level], ['Time', p.time], ['Size', p.size], ['Hook', p.hook]]
+              ${[['Skill level', p.level], ['Time', p.time], ['Size', p.size, sizeInches(p.size)], ['Hook', p.hook, hookNames(p.hook)]]
                 .filter(([, v]) => v)
-                .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`)
+                .map(([k, v, extra]) => `<div><dt>${k}</dt><dd>${esc(v)}${extra ? `<small>${esc(extra)}</small>` : ''}</dd></div>`)
                 .join('')}
             </dl>
             <p class="pp-lead">${esc(p.lead)}</p>

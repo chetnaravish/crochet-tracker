@@ -105,6 +105,10 @@ document.addEventListener('click', async (e) => {
 const stitchData = document.querySelector('script[data-stitch-info]');
 if (stitchData) import('./lib/stitch-pop.js').then(({ initStitchPop }) => initStitchPop(stitchData));
 
+// Learn to crochet: tick off steps of the beginner path (saved on this device).
+const learnPath = document.querySelector('[data-learn-path]');
+if (learnPath) import('./lib/learn-path.js').then(({ initLearnPath }) => initLearnPath(learnPath));
+
 // Pattern pages: Print / Save as PDF (print styles hide everything but the pattern).
 for (const btn of document.querySelectorAll('[data-print]')) btn.addEventListener('click', () => window.print());
 

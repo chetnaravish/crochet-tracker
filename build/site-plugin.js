@@ -306,6 +306,10 @@ const HOWTO_TERMS = `<details class="howto-terms">
             </dl>
           </details>`;
 
+// Every stitch lesson: one line for left-handed crocheters, under the steps.
+const LEFT_HANDED = `
+          <p class="lefty-note"><strong>Left-handed?</strong> Hold the hook in your left hand and the yarn in your right, and work from left to right. Every step is the same, just mirrored. <a href="/guides/how-to-hold-a-crochet-hook/#left">More left-handed tips</a></p>`;
+
 function expandDrawings(html) {
   html = html.replace(/<!--@symbol\s+([\w-]+)\s*-->/g, (_, name) => symbol(name));
   html = html.replace(/<!--@chart\s+([\w-]+)\s*-->/g, (_, name) => `<figure class="mini-chart">${miniChart(name)}</figure>`);
@@ -339,7 +343,7 @@ function listFiles(dir, base = dir) {
 // Lesson, guide and info pages get a right-hand column on wide screens: an
 // "On this page" list built from the h2 headings and a small tracker card, so the
 // page is balanced instead of leaving the right side empty.
-const SIDEBAR_PAGES = /^\/(stitches\/[\w-]+|guides\/[\w-]+|about|privacy)\/$/;
+const SIDEBAR_PAGES = /^\/(stitches\/[\w-]+|guides\/[\w-]+|crochet-faq|about|privacy)\/$/;
 const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 function addSidebar(html) {
@@ -367,7 +371,7 @@ function addSidebar(html) {
 // abbreviation and per free pattern, so a search for "FLO" lands on the exact row.
 function pageType(p) {
   if (p.startsWith('/stitches/') && p !== '/stitches/') return 'Stitch';
-  if (p.startsWith('/guides/') && p !== '/guides/') return 'Guide';
+  if ((p.startsWith('/guides/') && p !== '/guides/') || p === '/crochet-faq/' || p === '/learn-to-crochet/') return 'Guide';
   if (p === '/crochet-abbreviations/') return 'Glossary';
   if (p === '/free-patterns/') return 'Patterns';
   if (p.startsWith('/free-patterns/')) return 'Free pattern';
@@ -472,6 +476,7 @@ export default function sitePlugin() {
 
         // 3. Drawings and the free-pattern cards
         html = expandDrawings(html);
+        if (pagePath && /^\/stitches\/[\w-]+\/$/.test(pagePath)) html = html.replace(/(<ol[^>]*data-howto[^>]*>[\s\S]*?<\/ol>)/, (ol) => ol + LEFT_HANDED);
         if (pagePath && SIDEBAR_PAGES.test(pagePath)) html = addSidebar(html);
 
         // 4. Constants
